@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B2545">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JMF">
+<title>JM Freightways · Operating system preview</title>
+<meta property="og:title" content="JM Freightways operating system">
+<meta property="og:description" content="A preview of JMF's own trucking system, built by Clearline.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F5F7;color:#0E1726}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;box-sizing:border-box;min-width:0}
+.h2{margin:0;font-size:17px;font-weight:600}
+.mut{color:#5A6475;font-size:13px}
+.kl{font-size:13px;color:#5A6475;font-weight:500}
+.kv{font-size:30px;font-weight:600;margin-top:6px;letter-spacing:-0.02em}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF0F3;font-size:14px}
+.th{display:flex;align-items:center;gap:12px;font-size:12px;color:#5A6475;font-weight:600;padding:0 0 8px}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.g{background:#DCFAE6;color:#085D3A}.a{background:#FEF0C7;color:#93370D}.r{background:#FEE4E2;color:#912018}.b{background:#E0EAFF;color:#1E3A8A}.n{background:#EEF0F3;color:#3A4352}
+.btn{background:#0B2545;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn2{background:#fff;color:#0E1726;border:1px solid #D5D9E0;text-decoration:none;padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+
+
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.pc{background:#fff;border:1px solid #E3E6EB;border-radius:16px;padding:16px 18px}
+.pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+
+
+body{margin:0}
+
+html,body{background:#F4F5F7}
+*{-webkit-tap-highlight-color:transparent}
+a{cursor:pointer}
+#app{min-height:100vh}
+.fade{animation:fade .18s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#mtop{display:none}
+.sbwrap{position:sticky;top:0;align-self:flex-start;height:100vh}
+.sbwrap nav{min-height:100vh!important;overflow-y:auto}
+.phonewrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 16px;box-sizing:border-box;background:#E9ECF1}
+.phonewrap .shell{border-radius:44px;overflow:hidden;border:10px solid #0E1726;box-shadow:0 30px 60px rgba(11,37,69,.25)}
+.backlink{font:600 14px Inter,sans-serif;color:#0B2545;text-decoration:none}
+@media (max-width: 860px){
+ .sbwrap{display:none!important}
+ #mtop{display:flex;position:sticky;top:0;z-index:20;align-items:center;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:#0B2545;color:#fff;font:600 16px Inter,sans-serif}
+ #mtop button{margin-left:auto;background:#13305A;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:600 14px Inter,sans-serif}
+ main{padding:18px 14px 40px!important}
+ main h1{font-size:23px!important;line-height:1.25}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .kv{font-size:22px!important}
+ .card{padding:14px!important}
+ .card:not(:has(.th)) .row{flex-wrap:wrap;row-gap:4px}
+ .card:not(:has(.th)) .row > span[style*="width"]{width:auto!important;min-width:0}
+ .card:not(:has(.th)) .row > div[style*="flex: 1"], .card:not(:has(.th)) .row > span[style*="flex: 1"]{flex:1 1 210px!important}
+ .row > a.btn2{margin-left:auto}
+ .card:has(.th){overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .card:has(.th) .th, .card:has(.th) .row{min-width:720px}
+ .card > div:first-child{flex-wrap:wrap;gap:4px 10px}
+ .wrap > *{flex-basis:100%!important}
+ .phonewrap{padding:0;background:#F4F5F7;justify-content:flex-start}
+ .phonewrap .shell{border:0;border-radius:0;box-shadow:none;width:100%}
+ .phonewrap .shell > div{width:100%!important;height:auto!important;min-height:100vh}
+ .phonewrap .backlink{display:none}
+}
+#drawer{position:fixed;inset:0;z-index:50;display:none;background:rgba(11,23,38,.5)}
+#drawer.open{display:block}
+#drawer .panel{width:280px;max-width:85vw;height:100%;overflow-y:auto;animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+</style>
+</head>
+<body>
+<div id="mtop"><img src="/icon.svg" width="30" height="30" alt=""><span id="mtitle">JM Freightways</span><button id="menu" aria-label="Open menu">Menu</button></div>
+<div id="app"></div>
+<div id="drawer"><div class="panel" id="drawerPanel"></div></div>
+<template id="t-Main">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="home" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Monday, December 14</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Good afternoon. 14 of 16 trucks are rolling.</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#/Dispatch" class="btn2">Open dispatch</a><a href="#/Dispatch" class="btn">New load</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="card"><div class="kl">{{k.l}}</div><div class="kv">{{k.v}}</div><div style="font-size: 12px; margin-top: 4px; color: {{k.dc}}">{{k.d}}</div></div>
+</sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 3 1 520px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Needs you today</h2><span class="mut">Sorted by money at risk</span></div>
+<sc-for list="{{alerts}}" as="x" hint-placeholder-count="5">
+<div class="row"><span class="pill {{x.c}}" style="width: 70px; text-align: center">{{x.tag}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.t}}</div><div class="mut" style="margin-top: 2px">{{x.s}}</div></div><a href="{{x.href}}" class="btn2" style="padding: 7px 12px; font-size: 12px">{{x.cta}}</a></div>
+</sc-for>
+</section>
+<section class="card" style="flex: 2 1 340px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Revenue by week</h2><span class="mut">Last 8 weeks</span></div>
+<div style="display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 18px">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="8">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="font-size: 10px; color: #5A6475">{{w.v}}</div><div style="width: 100%; height: {{w.h}}; background: {{w.c}}; border-radius: 5px 5px 2px 2px"></div><div style="font-size: 10px; color: #5A6475">{{w.l}}</div></div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #EEF0F3; font-size: 13px"><span class="mut" style="font-size: 13px">Profit per mile this week</span><span style="font-weight: 600">$0.61</span></div>
+</section>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 3 1 520px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px"><h2 class="h2">Trucks right now</h2><a href="#/Fleet" style="font-size: 13px; text-decoration: none">Open live map</a></div>
+<div class="th" style="padding-top: 6px"><span style="width: 64px">Unit</span><span style="flex: 1">Driver and load</span><span style="width: 110px">Reefer</span><span style="width: 90px">ETA</span><span style="width: 84px">Status</span></div>
+<sc-for list="{{trucks}}" as="t" hint-placeholder-count="6">
+<div class="row"><span style="width: 64px; font-weight: 600">{{t.u}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{t.d}}</div><div class="mut">{{t.l}}</div></div><span style="width: 110px">{{t.temp}}</span><span style="width: 90px">{{t.eta}}</span><span style="width: 84px"><span class="pill {{t.c}}">{{t.s}}</span></span></div>
+</sc-for>
+</section>
+<section class="card" style="flex: 2 1 340px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px"><h2 class="h2">Best and worst lanes</h2><span class="mut">Profit per mile, 90 days</span></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="6">
+<div style="padding: 10px 0; border-top: 1px solid #EEF0F3"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 500">{{l.n}}</span><span style="font-weight: 600; color: {{l.c}}">{{l.v}}</span></div><div style="height: 6px; background: #EEF0F3; border-radius: 3px; margin-top: 7px"><div style="height: 6px; width: {{l.w}}; background: {{l.c}}; border-radius: 3px"></div></div></div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Dispatch">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="dispatch" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Dispatch and loads</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">41 loads this week, 1 still needs a truck</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Board view</a><a href="#" class="btn">New load</a></div>
+</div>
+<div class="card" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-color: #BFD0F5; background: #F5F8FF">
+<div style="width: 36px; height: 36px; border-radius: 9px; background: #1D4ED8; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">!</div>
+<div style="flex: 1; min-width: 260px"><div style="font-weight: 600; font-size: 14px">Best match for Fresno to Phoenix: Unit 103, Daniel M.</div><div class="mut" style="margin-top: 3px">Empty 4 miles from pickup at 3 PM. 7 h 20 m drive time left today. Reefer passed pre-trip. Adds $1,180 profit to the week.</div></div>
+<a href="#" class="btn">Assign Unit 103</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: start">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="5">
+<div style="background: #ECEEF2; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px"><span style="font-weight: 600; font-size: 13px">{{col.name}}</span><span class="pill n" style="background: #fff">{{col.count}}</span></div>
+<sc-for list="{{col.loads}}" as="ld" hint-placeholder-count="2">
+<div class="card" style="padding: 13px 14px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #5A6475"><span>{{ld.id}}</span><span>{{ld.broker}}</span></div>
+<div style="font-weight: 600; font-size: 14px; margin-top: 6px">{{ld.lane}}</div>
+<div class="mut" style="margin-top: 3px">{{ld.when}}</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px"><span style="font-weight: 700; font-size: 15px">{{ld.rate}}</span><span style="font-size: 12px; color: #3A4352">{{ld.rpm}} a mile</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF0F3; font-size: 12px"><span>{{ld.who}}</span><span class="pill {{ld.c}}">{{ld.tag}}</span></div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 1 1 420px">
+<h2 class="h2">What every load carries</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; font-size: 13px">
+<sc-for list="{{feats}}" as="f" hint-placeholder-count="6"><div style="background: #F7F8FA; border-radius: 8px; padding: 10px 12px"><div style="font-weight: 600">{{f.t}}</div><div class="mut" style="margin-top: 2px">{{f.s}}</div></div></sc-for>
+</div>
+</section>
+<section class="card" style="flex: 1 1 320px">
+<h2 class="h2">This week</h2>
+<sc-for list="{{wk}}" as="w" hint-placeholder-count="5"><div class="row" style="justify-content: space-between"><span>{{w.l}}</span><span style="font-weight: 600">{{w.v}}</span></div></sc-for>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Fleet">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="fleet" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Live fleet</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Where every truck is, right now</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Share ETA with a broker</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 3 1 520px; padding: 0; overflow: hidden">
+<svg viewBox="0 0 600 500" style="width: 100%; height: auto; display: block" role="img" aria-label="Map of the West Coast with JMF trucks on their routes">
+<rect width="600" height="500" fill="#DCE7F3"></rect>
+<path d="M38 36 L56 93 L46 176 L46 244 L82 306 L111 342 L147 397 L199 410 L235 449 L235 500 L600 500 L600 0 L38 0 Z" fill="#F4F1EA" stroke="#C9D3DE" stroke-width="1"></path>
+<line x1="165" y1="340" x2="100" y2="56" stroke="#067647" stroke-width="3" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="90" y2="111" stroke="#B42318" stroke-width="3" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="207" y2="409" stroke="#067647" stroke-width="3" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="121" y2="290" stroke="#B54708" stroke-width="3" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="371" y2="233" stroke="#9AA6B6" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="550" y2="262" stroke="#9AA6B6" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="365" y2="426" stroke="#9AA6B6" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"></line>
+<line x1="165" y1="340" x2="287" y2="353" stroke="#9AA6B6" stroke-width="1.5" stroke-dasharray="4 5" stroke-linecap="round"></line>
+<circle cx="100" cy="56" r="4" fill="#0B2545"></circle><text x="108" y="50" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Seattle</text>
+<circle cx="90" cy="111" r="4" fill="#0B2545"></circle><text x="98" y="105" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Portland</text>
+<circle cx="121" cy="290" r="4" fill="#0B2545"></circle><text x="129" y="284" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Sacramento</text>
+<circle cx="165" cy="340" r="4" fill="#0B2545"></circle><text x="173" y="334" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Fresno</text>
+<circle cx="207" cy="409" r="4" fill="#0B2545"></circle><text x="215" y="403" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Los Angeles</text>
+<circle cx="365" cy="426" r="4" fill="#0B2545"></circle><text x="373" y="420" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Phoenix</text>
+<circle cx="287" cy="353" r="4" fill="#0B2545"></circle><text x="295" y="347" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Las Vegas</text>
+<circle cx="371" cy="233" r="4" fill="#0B2545"></circle><text x="379" y="227" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Salt Lake City</text>
+<circle cx="550" cy="262" r="4" fill="#0B2545"></circle><text x="558" y="256" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E1726">Denver</text>
+<rect x="112" y="173" width="34" height="22" rx="6" fill="#067647"></rect><text x="129" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">109</text>
+<rect x="103" y="192" width="34" height="22" rx="6" fill="#B42318"></rect><text x="120" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">107</text>
+<rect x="182" y="384" width="34" height="22" rx="6" fill="#067647"></rect><text x="199" y="399" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">102</text>
+<rect x="133" y="311" width="34" height="22" rx="6" fill="#B54708"></rect><text x="150" y="326" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">105</text>
+<rect x="125" y="352" width="80" height="22" rx="6" fill="#0B2545"></rect><text x="165" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Yard, 3 units</text>
+</svg>
+<div style="display: flex; gap: 16px; padding: 12px 18px; font-size: 12px; color: #3A4352; flex-wrap: wrap"><span><span style="color: #067647; font-weight: 700">■</span> On time</span><span><span style="color: #B54708; font-weight: 700">■</span> Loading</span><span><span style="color: #B42318; font-weight: 700">■</span> Needs attention</span><span>Dashed: this month's lanes</span></div>
+</section>
+<section class="card" style="flex: 2 1 380px">
+<h2 class="h2" style="margin-bottom: 8px">Every truck, live</h2>
+<sc-for list="{{trucks}}" as="t" hint-placeholder-count="8">
+<div class="row" style="align-items: flex-start"><span style="width: 40px; font-weight: 700">{{t.u}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{t.d}} · {{t.where}}</div><div class="mut" style="margin-top: 2px">{{t.meta}}</div></div><span class="pill {{t.c}}">{{t.s}}</span></div>
+</sc-for>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Lanes">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="lanes" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Lanes and backhauls</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Stop driving home empty</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn">Find return loads</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color: {{k.vc}}">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 1 1 400px; background: #0B2545; border-color: #0B2545; color: #fff">
+<div style="font-size: 13px; color: #9FB0C8">Your backbone</div>
+<div style="font-size: 22px; font-weight: 700; margin-top: 4px">Kingsburg, CA to Blaine, WA</div>
+<div style="font-size: 14px; color: #D6DEEA; margin-top: 8px; line-height: 1.6">Two home bases, 1,000 miles apart. Produce goes north full. The money is in making sure trucks never come south empty.</div>
+<div style="display: flex; gap: 12px; margin-top: 18px">
+<div style="flex: 1; background: #13305A; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9FB0C8">Northbound</div><div style="font-size: 20px; font-weight: 700; margin-top: 2px">$3.21 a mile</div><div style="font-size: 12px; color: #9FB0C8; margin-top: 2px">Produce, reefer</div></div>
+<div style="flex: 1; background: #13305A; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #9FB0C8">Southbound</div><div style="font-size: 20px; font-weight: 700; margin-top: 2px">$2.18 a mile</div><div style="font-size: 12px; color: #FDBA74; margin-top: 2px">3 trucks came back empty last week</div></div>
+</div>
+</section>
+<section class="card" style="flex: 2 1 480px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Loads home for trucks up north</h2><span class="mut">Matched to delivery time and driver hours</span></div>
+<sc-for list="{{returns}}" as="r" hint-placeholder-count="3">
+<div class="row" style="align-items: flex-start"><span style="width: 54px; font-weight: 700">{{r.u}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 600">{{r.lane}}</div><div class="mut" style="margin-top: 2px">{{r.s}}</div></div><div style="text-align: right; width: 110px"><div style="font-weight: 700">{{r.pay}}</div><div class="mut">{{r.rpm}} a mile</div></div><a href="#" class="btn2" style="padding: 7px 12px; font-size: 13px">Book it</a></div>
+</sc-for>
+</section>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Every lane, graded</h2><span class="mut">Last 90 days. Market rate from load board averages</span></div>
+<div class="th"><span style="flex: 1">Lane</span><span style="width: 70px">Loads</span><span style="width: 110px">You get</span><span style="width: 110px">Market</span><span style="width: 120px">Profit a mile</span><span style="width: 140px">Call</span></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="8">
+<div class="row"><span style="flex: 1; font-weight: 500">{{l.n}}</span><span style="width: 70px">{{l.loads}}</span><span style="width: 110px">{{l.you}}</span><span style="width: 110px">{{l.mkt}}</span><span style="width: 120px; font-weight: 600; color: {{l.pc}}">{{l.p}}</span><span style="width: 140px"><span class="pill {{l.c}}">{{l.call}}</span></span></div>
+</sc-for>
+</section>
+</main>
+</div>
+</template><template id="t-Maintenance">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="maint" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Maintenance</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Fix it before an inspector finds it</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Shop history</a><a href="#" class="btn">Log repair</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color: {{k.vc}}">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 2 1 440px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Roadside inspections, trucks put out of service</h2><span class="mut">Last 12 months</span></div>
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 160px; margin-top: 18px; position: relative; border-bottom: 1px solid #E3E6EB">
+<div style="position: absolute; left: 0; right: 0; bottom: 48px; border-top: 2px dashed #5A6475"></div>
+<div style="position: absolute; right: 0; bottom: 52px; font-size: 11px; color: #3A4352; background: #fff; padding: 0 4px">National average 22%</div>
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12"><div style="flex: 1; height: {{m.h}}; background: {{m.c}}; border-radius: 4px 4px 0 0"></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 6px"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><div style="flex: 1; text-align: center; font-size: 10px; color: #5A6475">{{m.l}}</div></sc-for></div>
+<div style="margin-top: 14px; padding: 12px 14px; background: #FEF3F2; border-radius: 8px; font-size: 13px; color: #912018">Public FMCSA data shows 45% of JMF truck inspections ending out of service, about twice the national rate. The daily pre-trip check on the driver app is built to catch these before an inspector does.</div>
+</section>
+<section class="card" style="flex: 1 1 320px">
+<h2 class="h2">Shop this week</h2>
+<sc-for list="{{shop}}" as="s" hint-placeholder-count="4"><div class="row" style="align-items: flex-start"><div style="width: 44px; text-align: center"><div style="font-size: 11px; color: #5A6475">{{s.day}}</div><div style="font-size: 18px; font-weight: 700">{{s.date}}</div></div><div style="flex: 1"><div style="font-weight: 600">{{s.t}}</div><div class="mut" style="margin-top: 2px">{{s.s}}</div></div></div></sc-for>
+</section>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Every truck's health</h2><span class="mut">From pre-trips, engine data and shop records</span></div>
+<div class="th"><span style="width: 56px">Unit</span><span style="width: 150px">Health</span><span style="flex: 1">Open items</span><span style="width: 140px">Next service</span><span style="width: 110px">Cost per mile</span><span style="width: 84px">Status</span></div>
+<sc-for list="{{units}}" as="u" hint-placeholder-count="11">
+<div class="row"><span style="width: 56px; font-weight: 700">{{u.u}}</span><div style="width: 150px; display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 6px; background: #EEF0F3; border-radius: 3px"><div style="height: 6px; width: {{u.w}}; background: {{u.hc}}; border-radius: 3px"></div></div><span style="font-size: 12px; font-weight: 600; width: 26px">{{u.h}}</span></div><span style="flex: 1; min-width: 0">{{u.open}}</span><span style="width: 140px">{{u.next}}</span><span style="width: 110px">{{u.cpm}}</span><span style="width: 84px"><span class="pill {{u.c}}">{{u.s}}</span></span></div>
+</sc-for>
+</section>
+</main>
+</div>
+</template><template id="t-Safety">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="safety" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Safety and compliance</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Stay legal without the paperwork pile</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Audit binder</a><a href="#" class="btn">Add driver</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color: {{k.vc}}">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 1 1 380px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Safety scores</h2><span class="mut">Higher is worse. Over 65 to 80 gets you a visit</span></div>
+<sc-for list="{{basics}}" as="b" hint-placeholder-count="5">
+<div style="padding: 12px 0; border-top: 1px solid #EEF0F3; margin-top: 8px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 500">{{b.n}}</span><span style="font-weight: 700; color: {{b.c}}">{{b.v}}</span></div><div style="height: 8px; background: #EEF0F3; border-radius: 4px; margin-top: 8px; position: relative"><div style="height: 8px; width: {{b.w}}; background: {{b.c}}; border-radius: 4px"></div><div style="position: absolute; left: 65%; top: -3px; width: 2px; height: 14px; background: #0E1726"></div></div><div class="mut" style="margin-top: 6px">{{b.fix}}</div></div>
+</sc-for>
+</section>
+<section class="card" style="flex: 1 1 380px">
+<h2 class="h2">Company filings</h2>
+<sc-for list="{{filings}}" as="f" hint-placeholder-count="7"><div class="row"><div style="flex: 1"><div style="font-weight: 500">{{f.n}}</div><div class="mut" style="margin-top: 2px">{{f.s}}</div></div><span class="pill {{f.c}}">{{f.d}}</span></div></sc-for>
+</section>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Driver files</h2><span class="mut">18 drivers. Reminders go to their phone 30, 14 and 3 days out</span></div>
+<div class="th"><span style="flex: 1">Driver</span><span style="width: 120px">CDL</span><span style="width: 130px">Medical card</span><span style="width: 120px">Drug test</span><span style="width: 120px">Driving record</span><span style="width: 90px">File</span></div>
+<sc-for list="{{drivers}}" as="d" hint-placeholder-count="8">
+<div class="row"><div style="flex: 1; display: flex; align-items: center; gap: 10px"><div style="width: 28px; height: 28px; border-radius: 50%; background: #E0EAFF; color: #1E3A8A; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{d.i}}</div><span style="font-weight: 500">{{d.n}}</span></div><span style="width: 120px">{{d.cdl}}</span><span style="width: 130px; color: {{d.mc}}; font-weight: {{d.mw}}">{{d.med}}</span><span style="width: 120px">{{d.drug}}</span><span style="width: 120px">{{d.mvr}}</span><span style="width: 90px"><span class="pill {{d.c}}">{{d.s}}</span></span></div>
+</sc-for>
+</section>
+</main>
+</div>
+</template><template id="t-ColdChain">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="cold" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Cold chain</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Prove every load stayed cold</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Set temp alerts</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color: {{k.vc}}">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px"><h2 class="h2">Load JM-2287, Reedley to Portland, Unit 107</h2><a href="#" class="btn2">Download proof for the receiver</a></div>
+<div class="mut" style="margin-top: 4px">Reefer reading every 5 minutes, straight from the unit</div>
+<svg viewBox="0 0 760 220" style="width: 100%; height: auto; display: block; margin-top: 14px" role="img" aria-label="Reefer temperature for load JM-2287, rising to 36 degrees then back to 34">
+<rect x="40" y="88" width="700" height="44" fill="#DCFAE6"></rect>
+<text x="736" y="82" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#085D3A">Safe range 33 to 35°F</text>
+<text x="32" y="204" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">30°</text><line x1="40" y1="200" x2="740" y2="200" stroke="#EEF0F3"></line>
+<text x="32" y="159" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">32°</text><line x1="40" y1="155" x2="740" y2="155" stroke="#EEF0F3"></line>
+<text x="32" y="114" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">34°</text><line x1="40" y1="110" x2="740" y2="110" stroke="#EEF0F3"></line>
+<text x="32" y="69" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">36°</text><line x1="40" y1="65" x2="740" y2="65" stroke="#EEF0F3"></line>
+<text x="32" y="24" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">38°</text><line x1="40" y1="20" x2="740" y2="20" stroke="#EEF0F3"></line>
+<polyline points="40,110 81,110 122,115 164,108 205,110 246,105 287,101 328,90 369,79 411,67 452,60 493,65 534,79 575,92 616,103 658,108 699,110 740,110" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"></polyline>
+<circle cx="452" cy="60" r="6" fill="#B42318"></circle><text x="462" y="50" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#912018">1:52 PM, 36.2°F. Driver alerted, fixed in 38 min</text>
+<text x="40" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">6 AM</text>
+<text x="287" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">10 AM</text>
+<text x="534" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">2 PM</text>
+<text x="740" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5A6475">5 PM</text>
+</svg>
+</section>
+<div class="wrap">
+<section class="card" style="flex: 2 1 480px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Temperature record for every load</h2><span class="mut">Kept on file, ready if a receiver rejects</span></div>
+<sc-for list="{{loads}}" as="l" hint-placeholder-count="5"><div class="row"><span style="width: 80px; font-weight: 600">{{l.id}}</span><span style="flex: 1">{{l.n}}</span><span style="width: 110px">{{l.t}}</span><span class="pill {{l.c}}">{{l.s}}</span></div></sc-for>
+</section>
+<section class="card" style="flex: 1 1 340px">
+<h2 class="h2">Food transport rules, handled</h2>
+<div class="mut" style="font-size: 14px; line-height: 1.6; margin-top: 6px">Produce and meat haulers have to show trailers were clean, pre-cooled and held at temperature. The app keeps the proof for you.</div>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="4"><div class="row"><span style="width: 20px; height: 20px; border-radius: 6px; background: #067647; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center">✓</span><span>{{r}}</span></div></sc-for>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Documents">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="docs" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Documents</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Every paper, on the right load, found in a second</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn">Upload</a></div>
+</div>
+<div class="card" style="border: 2px dashed #BFD0F5; background: #F5F8FF; text-align: center; padding: 26px">
+<div style="font-weight: 600; font-size: 15px">Drop a rate con, BOL, POD, receipt or fuel ticket</div>
+<div class="mut" style="margin-top: 4px; font-size: 13px">Or forward the email to docs@jmfreightways.com. Each one is read, named and filed on its load by itself</div>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 2 1 520px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Came in today</h2><span class="mut">Matched to the right load, no typing</span></div>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="7">
+<div class="row"><div style="width: 38px; height: 46px; border-radius: 5px; background: #F1F3F6; border: 1px solid #E3E6EB; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #3A4352">{{d.k}}</div><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{d.t}}</div><div class="mut" style="margin-top: 2px">{{d.s}}</div></div><span class="mut" style="width: 70px">{{d.time}}</span><span class="pill {{d.c}}">{{d.st}}</span></div>
+</sc-for>
+</section>
+<section class="card" style="flex: 1 1 320px">
+<h2 class="h2">Still missing</h2>
+<sc-for list="{{missing}}" as="m" hint-placeholder-count="3"><div class="row" style="align-items: flex-start"><div style="flex: 1"><div style="font-weight: 500">{{m.t}}</div><div class="mut" style="margin-top: 2px">{{m.s}}</div></div><a href="#" class="btn2" style="padding: 6px 10px; font-size: 12px">Ask driver</a></div></sc-for>
+<h2 class="h2" style="margin-top: 22px">Folders</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
+<sc-for list="{{folders}}" as="f" hint-placeholder-count="6"><div style="background: #F7F8FA; border-radius: 8px; padding: 10px 12px; font-size: 13px"><div style="font-weight: 600">{{f.n}}</div><div class="mut">{{f.c}}</div></div></sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Settlements">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="pay" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Driver pay</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">This week's settlements are ready</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Past weeks</a><a href="#" class="btn">Approve 16 and pay</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px"><h2 class="h2">Week of Dec 7 to Dec 13</h2><span class="mut">Built from delivered loads, fuel cards and advances. Nothing typed by hand</span></div>
+<div class="th"><span style="flex: 1">Driver</span><span style="width: 60px">Loads</span><span style="width: 80px">Miles</span><span style="width: 110px">Pay type</span><span style="width: 90px">Gross</span><span style="width: 150px">Taken out</span><span style="width: 90px">Net pay</span><span style="width: 96px"></span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div class="row"><span style="flex: 1; font-weight: 500">{{r.n}}</span><span style="width: 60px">{{r.loads}}</span><span style="width: 80px">{{r.mi}}</span><span style="width: 110px">{{r.type}}</span><span style="width: 90px">{{r.gross}}</span><span style="width: 150px" class="mut">{{r.ded}}</span><span style="width: 90px; font-weight: 700">{{r.net}}</span><span style="width: 96px"><span class="pill {{r.c}}">{{r.s}}</span></span></div>
+</sc-for>
+<div class="row" style="font-weight: 700; border-top: 2px solid #E3E6EB"><span style="flex: 1">These 8 drivers</span><span style="width: 60px">27</span><span style="width: 80px">16,640</span><span style="width: 110px"></span><span style="width: 90px">$12,870</span><span style="width: 150px"></span><span style="width: 90px">$11,215</span><span style="width: 96px"></span></div>
+</section>
+<div class="wrap">
+<section class="card" style="flex: 1 1 380px">
+<h2 class="h2">How each driver sees it</h2>
+<div class="mut" style="font-size: 13px; margin-top: 6px; line-height: 1.6">Every driver gets a pay stub on the app Friday morning: each load, the miles, the rate, every deduction and why. Fewer "where is my money" calls, fewer disputes, and drivers stay longer.</div>
+</section>
+<section class="card" style="flex: 1 1 380px">
+<h2 class="h2">Pay rules on file</h2>
+<sc-for list="{{rules}}" as="x" hint-placeholder-count="4"><div class="row" style="justify-content: space-between"><span>{{x.l}}</span><span style="font-weight: 600">{{x.v}}</span></div></sc-for>
+</section>
+</div>
+</main>
+</div>
+</template><template id="t-Money">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="money" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Accounting</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Know what every truck and every broker makes you</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn2">Export to QuickBooks</a><a href="#" class="btn">Send invoices</a></div>
+</div>
+<div class="kpis">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color: {{k.vc}}">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 1 1 360px">
+<h2 class="h2">Money owed to you</h2>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 16px"><sc-for list="{{aging}}" as="a" hint-placeholder-count="4"><div style="width: {{a.w}}; background: {{a.c}}"></div></sc-for></div>
+<sc-for list="{{aging}}" as="a" hint-placeholder-count="4"><div class="row" style="justify-content: space-between"><span><span style="color: {{a.c}}; font-weight: 700">■</span> {{a.l}}</span><span style="font-weight: 600">{{a.v}}</span></div></sc-for>
+</section>
+<section class="card" style="flex: 2 1 480px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Brokers, how fast they pay</h2><span class="mut">Know before you haul for them again</span></div>
+<div class="th"><span style="flex: 1">Broker</span><span style="width: 90px">Open</span><span style="width: 110px">Pays in</span><span style="width: 130px">Status</span></div>
+<sc-for list="{{brokers}}" as="b" hint-placeholder-count="6"><div class="row"><span style="flex: 1; font-weight: 500">{{b.n}}</span><span style="width: 90px">{{b.open}}</span><span style="width: 110px">{{b.days}}</span><span style="width: 130px"><span class="pill {{b.c}}">{{b.s}}</span></span></div></sc-for>
+</section>
+</div>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Profit by truck</h2><span class="mut">November. Fuel, driver, insurance, repairs and truck payment all counted</span></div>
+<div class="th"><span style="width: 60px">Unit</span><span style="width: 100px">Revenue</span><span style="width: 90px">Fuel</span><span style="width: 90px">Driver</span><span style="width: 100px">Truck and insurance</span><span style="width: 90px">Repairs</span><span style="flex: 1">Profit</span><span style="width: 110px">Per mile</span></div>
+<sc-for list="{{trucks}}" as="t" hint-placeholder-count="11"><div class="row"><span style="width: 60px; font-weight: 700">{{t.u}}</span><span style="width: 100px">{{t.rev}}</span><span style="width: 90px">{{t.fuel}}</span><span style="width: 90px">{{t.drv}}</span><span style="width: 100px">{{t.fix}}</span><span style="width: 90px">{{t.rep}}</span><div style="flex: 1; display: flex; align-items: center; gap: 10px"><div style="flex: 1; max-width: 220px; height: 6px; background: #EEF0F3; border-radius: 3px"><div style="height: 6px; width: {{t.w}}; background: {{t.c}}; border-radius: 3px"></div></div><span style="font-weight: 600; color: {{t.c}}">{{t.p}}</span></div><span style="width: 110px; font-weight: 600">{{t.ppm}}</span></div></sc-for>
+</section>
+</main>
+</div>
+</template><template id="t-Growth">
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726">
+<div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="growth" hint-size="232px,900px"></dc-import></div>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
+<div><div class="mut">Your next three years</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Built for 16 trucks today and 35 tomorrow</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#" class="btn">See the plan</a></div>
+</div>
+<div class="wrap">
+<section class="card" style="flex: 3 1 520px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">How fast JMF is growing</h2><span class="mut">Drivers on your federal filings</span></div>
+<div style="display: flex; align-items: flex-end; gap: 18px; height: 220px; margin-top: 24px; border-bottom: 1px solid #E3E6EB">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end"><div style="font-size: 15px; font-weight: 700; color: {{b.tc}}">{{b.v}}</div><div style="width: 100%; max-width: 90px; height: {{b.h}}; background: {{b.c}}; border: {{b.bd}}; border-radius: 8px 8px 0 0; box-sizing: border-box"></div></div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 18px; margin-top: 8px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><div style="flex: 1; text-align: center; font-size: 12px; color: #5A6475">{{b.l}}</div></sc-for></div>
+<div class="mut" style="margin-top: 14px; font-size: 13px">Dashed bars are where you land if you keep this pace. Text, spreadsheets and one dispatcher stop working somewhere around 20 to 25 trucks.</div>
+</section>
+<section class="card" style="flex: 2 1 340px; background: #0B2545; border-color: #0B2545; color: #fff">
+<div style="font-size: 13px; color: #9FB0C8">You asked to own it. You do.</div>
+<div style="font-size: 22px; font-weight: 700; margin-top: 4px">Your software, your data</div>
+<sc-for list="{{own}}" as="o" hint-placeholder-count="4"><div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #1D3C66; font-size: 14px"><span style="color: #F97316; font-weight: 700">✓</span><div><div style="font-weight: 600">{{o.t}}</div><div style="color: #9FB0C8; font-size: 13px; margin-top: 2px">{{o.s}}</div></div></div></sc-for>
+</section>
+</div>
+<section class="card">
+<h2 class="h2">The plan</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="3">
+<div style="border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px 18px; background: {{p.bg}}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 700; color: #1D4ED8">{{p.when}}</span><span class="pill {{p.c}}">{{p.tag}}</span></div>
+<div style="font-size: 17px; font-weight: 700; margin-top: 8px">{{p.t}}</div>
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="4"><div style="font-size: 14px; padding: 7px 0; border-top: 1px solid #EEF0F3; margin-top: 6px">{{it}}</div></sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section class="card">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Connects to what you already use</h2><span class="mut">Nothing to retype, nothing to switch off on day one</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="8"><div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px"><div style="font-weight: 600; font-size: 14px">{{t.n}}</div><div class="mut" style="margin-top: 2px">{{t.s}}</div></div></sc-for>
+</div>
+</section>
+</main>
+</div>
+</template><template id="t-Driver">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 24px 18px 12px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Unit 102</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Today's run</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#0B2545"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#FFFFFF">JMF</text></svg></div>
+<div style="background: #0B2545; color: #fff; border-radius: 18px; padding: 18px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9FB0C8"><span>Load JM-2286</span><span>On time</span></div>
+<div style="font-size: 19px; font-weight: 700; margin-top: 6px">Kingsburg to Los Angeles</div>
+<div style="font-size: 13px; color: #D6DEEA; margin-top: 4px">Golden State Farms DC, dock 14 · deliver by 9:30 PM</div>
+<div style="display: flex; gap: 10px; margin-top: 14px">
+<div style="flex: 1; background: #13305A; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9FB0C8">Reefer</div><div style="font-size: 17px; font-weight: 700">34°F</div></div>
+<div style="flex: 1; background: #13305A; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9FB0C8">Hours left</div><div style="font-size: 17px; font-weight: 700">4 h 10 m</div></div>
+<div style="flex: 1; background: #13305A; border-radius: 10px; padding: 10px"><div style="font-size: 11px; color: #9FB0C8">ETA</div><div style="font-size: 17px; font-weight: 700">9:05</div></div>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 12px"><a href="#" style="flex: 1; background: #fff; color: #0B2545; text-decoration: none; text-align: center; padding: 11px 0; border-radius: 10px; font-size: 14px; font-weight: 600">Directions</a><a href="#" style="flex: 1; background: #F97316; color: #0B2545; text-decoration: none; text-align: center; padding: 11px 0; border-radius: 10px; font-size: 14px; font-weight: 700">Arrived</a></div>
+</div>
+<div class="pc">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px"><span style="font-size: 15px; font-weight: 700">Pre-trip check</span><span style="font-size: 12px; color: #085D3A; font-weight: 600">Passed 6:12 AM</span></div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #EEF0F3; font-size: 14px"><span style="width: 20px; height: 20px; border-radius: 6px; background: #067647; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center">✓</span>{{c}}</div></sc-for>
+</div>
+<a href="#" style="background: #FEE4E2; color: #912018; text-decoration: none; border-radius: 14px; padding: 14px 18px; font-size: 15px; font-weight: 700">Report a problem with a photo</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" class="pc" style="text-decoration: none; color: #0E1726; font-size: 14px; font-weight: 600; padding: 14px">Snap BOL or POD<div style="font-size: 12px; color: #5A6475; font-weight: 400; margin-top: 3px">Files on this load</div></a>
+<a href="#/DriverPay" class="pc" style="text-decoration: none; color: #0E1726; font-size: 14px; font-weight: 600; padding: 14px">This week $1,371<div style="font-size: 12px; color: #5A6475; font-weight: 400; margin-top: 3px">Paid Friday</div></a>
+</div>
+</div>
+<div style="display: flex; justify-content: space-around; border-top: 1px solid #E3E6EB; background: #fff; padding: 10px 0 22px">
+<a href="#/Driver" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: {{homeC}}; padding: 6px 14px">Today</a>
+<a href="#" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: #5A6475; padding: 6px 14px">Loads</a>
+<a href="#/DriverPay" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: {{payC}}; padding: 6px 14px">Pay</a>
+<a href="#" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: #5A6475; padding: 6px 14px">Docs</a>
+</div>
+</div>
+</template><template id="t-DriverPay">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column">
+<div style="flex: 1; padding: 24px 18px 12px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Dec 7 to Dec 13</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Your pay</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#0B2545"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#FFFFFF">JMF</text></svg></div>
+<div style="background: #0B2545; color: #fff; border-radius: 18px; padding: 20px">
+<div style="font-size: 12px; color: #9FB0C8">Deposits Friday, Dec 18</div>
+<div style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px">$1,371</div>
+<div style="display: flex; gap: 18px; margin-top: 10px; font-size: 13px; color: #D6DEEA"><span>4 loads</span><span>2,310 mi</span><span>$0.68 a mile</span></div>
+</div>
+<div class="pc">
+<div style="font-size: 15px; font-weight: 700; margin-bottom: 4px">Loads</div>
+<sc-for list="{{loads}}" as="l" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #EEF0F3; font-size: 13px"><div><div style="font-weight: 600">{{l.n}}</div><div style="font-size: 12px; color: #5A6475">{{l.m}}</div></div><span style="font-weight: 700">{{l.p}}</span></div></sc-for>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid #EEF0F3; font-size: 13px; color: #912018"><span>Fuel advance, Dec 9</span><span style="font-weight: 700">-$200</span></div>
+</div>
+<div class="pc" style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 14px; font-weight: 600">Medical card</div><div style="font-size: 12px; color: #5A6475">Good until Aug 2027</div></div><span class="pill" style="background: #DCFAE6; color: #085D3A">Current</span></div>
+</div>
+<div style="display: flex; justify-content: space-around; border-top: 1px solid #E3E6EB; background: #fff; padding: 10px 0 22px">
+<a href="#/Driver" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: {{homeC}}; padding: 6px 14px">Today</a>
+<a href="#" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: #5A6475; padding: 6px 14px">Loads</a>
+<a href="#/DriverPay" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: {{payC}}; padding: 6px 14px">Pay</a>
+<a href="#" style="text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: #5A6475; padding: 6px 14px">Docs</a>
+</div>
+</div>
+</template><template id="t-Sidebar">
+<nav style="width: 100%; min-width: 220px; min-height: 900px; height: 100%; box-sizing: border-box; background: #0B2545; color: #D6DEEA; padding: 22px 14px; display: flex; flex-direction: column; gap: 2px; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; align-items: center; gap: 11px; padding: 0 8px 20px">
+<svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#FFFFFF"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#0B2545">JMF</text></svg>
+<div><div style="font-weight: 700; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">JM Freightways</div><div style="font-size: 11px; color: #9FB0C8">Kingsburg, California</div></div>
+</div>
+<div style="background: #13305A; border-radius: 8px; padding: 9px 12px; font-size: 13px; color: #9FB0C8; margin: 0 4px 14px">Search loads, trucks, drivers</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="font-size: 11px; font-weight: 600; color: #8296B3; padding: 12px 10px 6px; letter-spacing: 0.04em">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<a href="{{it.href}}" style="{{it.style}}"><span>{{it.label}}</span><span style="font-size: 11px; font-weight: 600; color: {{it.badgeColor}}">{{it.badge}}</span></a>
+</sc-for>
+</sc-for>
+<div style="flex: 1"></div>
+<div style="border-top: 1px solid #1D3C66; padding: 14px 8px 0; display: flex; align-items: center; gap: 10px">
+<div style="width: 30px; height: 30px; border-radius: 50%; background: #F97316; color: #0B2545; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">JM</div>
+<div><div style="font-size: 13px; color: #FFFFFF; font-weight: 500">Owner view</div><div style="font-size: 11px; color: #9FB0C8">Preview, sample data</div></div>
+</div>
+</nav>
+</template>
+<script>
+const VALS={ "Main": function(){ const G='#067647', R='#B42318';
+return {
+kpis:[{l:'Revenue this week',v:'$71,480',d:'Up 8% on last week',dc:G},{l:'Average rate per mile',v:'$2.94',d:'Loaded miles only',dc:'#5A6475'},{l:'On time delivery',v:'96%',d:'1 late in 41 loads',dc:'#5A6475'},{l:'Owed to you',v:'$61,300',d:'2 invoices past 30 days',dc:R}],
+alerts:[
+{tag:'Parked',c:'r',t:'Unit 104 failed pre-trip, brakes',s:'Every parked day costs about $1,100 in lost loads. Shop has an opening at 3 PM.',cta:'Book shop',href:'#/Maintenance'},
+{tag:'Open load',c:'a',t:'Fresno to Phoenix has no truck',s:'$2,450 pays $3.12 a mile. Unit 103 empties in Fresno at 3 PM with hours to spare.',cta:'Assign',href:'#/Dispatch'},
+{tag:'Late pay',c:'a',t:'Summit Produce Brokers is 41 days late',s:'$4,860 across 2 loads. A polite reminder is written and ready to send.',cta:'Review',href:'#/Money'},
+{tag:'Expiring',c:'a',t:'2 driver medical cards expire this month',s:'Carlos R. on Dec 22, Daniel M. on Dec 29. Drivers get a reminder on their phone.',cta:'See files',href:'#/Safety'},
+{tag:'Missing',c:'b',t:'3 delivered loads have no signed POD',s:'These cannot be invoiced until the paperwork is in.',cta:'Chase',href:'#/Documents'}],
+weeks:[['Oct 26',48],['Nov 2',53],['Nov 9',51],['Nov 16',58],['Nov 23',49],['Nov 30',62],['Dec 7',66],['Dec 14',71]].map((w,i,a)=>({l:w[0],v:'$'+w[1]+'k',h:Math.round(w[1]/71*110)+'px',c:i===a.length-1?'#1D4ED8':'#C7D4EA'})),
+trucks:[
+{u:'102',d:'Luis G.',l:'Kingsburg to Los Angeles, produce',temp:'34°F of 34°F',eta:'9:05 PM',s:'On time',c:'g'},
+{u:'109',d:'Harpreet S.',l:'Fresno to Seattle, frozen food',temp:'-2°F of 0°F',eta:'Tue 4 PM',s:'On time',c:'g'},
+{u:'105',d:'Mike T.',l:'Selma to Sacramento, dry',temp:'Dry van',eta:'6:40 PM',s:'Loading',c:'a'},
+{u:'107',d:'Jose A.',l:'Reedley to Portland, produce',temp:'36°F of 34°F',eta:'Tue 9 AM',s:'Temp high',c:'r'},
+{u:'103',d:'Daniel M.',l:'Empty in Fresno at 3 PM',temp:'Off',eta:'Free',s:'Ready',c:'b'},
+{u:'104',d:'Carlos R.',l:'At yard, brakes',temp:'Off',eta:'Down',s:'Parked',c:'r'}],
+lanes:[['Fresno to Seattle',0.82,G],['Kingsburg to Los Angeles',0.74,G],['Reedley to Portland',0.66,G],['Selma to Sacramento',0.41,'#B54708'],['Fresno to Phoenix',0.38,'#B54708'],['Visalia to Salt Lake City',-0.06,R]].map(l=>({n:l[0],v:(l[1]<0?'-$':'$')+Math.abs(l[1]).toFixed(2),c:l[2],w:Math.max(4,Math.round(Math.abs(l[1])/0.82*100))+'%'}))
+}; },"Dispatch": function(){ const L=(id,broker,lane,when,rate,rpm,who,tag,c)=>({id,broker,lane,when,rate,rpm,who,tag,c});
+return {
+cols:[
+{name:'Needs a truck',count:'1',loads:[L('JM-2291','Desert Fresh','Fresno to Phoenix','Pickup today 4 PM, 585 mi','$2,450','$3.12','No truck yet','Open','r')]},
+{name:'Booked',count:'3',loads:[L('JM-2294','Sun Valley Packing','Kingsburg to Denver','Pickup Tue 6 AM, 1,190 mi','$3,890','$3.27','Unit 106, Ravi P.','Rate con in','b'),L('JM-2295','Summit Produce','Visalia to Salt Lake','Pickup Tue 2 PM, 760 mi','$1,980','$2.61','Unit 110, Tony V.','Low rate','a')]},
+{name:'On the road',count:'4',loads:[L('JM-2286','Golden State Farms','Kingsburg to Los Angeles','Delivers 9:05 PM, 230 mi','$1,150','$3.38','Unit 102, Luis G.','On time','g'),L('JM-2287','Pacific Cold Chain','Reedley to Portland','Delivers Tue 9 AM, 760 mi','$2,380','$3.04','Unit 107, Jose A.','Temp high','r')]},
+{name:'Delivered',count:'5',loads:[L('JM-2281','Valley Grape Co','Fresno to Seattle','Delivered Sun 2:10 PM','$3,450','$3.18','Unit 109, Harpreet S.','POD signed','g'),L('JM-2279','Desert Fresh','Selma to Las Vegas','Delivered Sat 11 AM','$1,420','$3.02','Unit 101, Ana L.','POD missing','a')]},
+{name:'Invoiced',count:'14',loads:[L('JM-2270','Sun Valley Packing','Kingsburg to Seattle','Sent Dec 10, due Jan 9','$3,600','$3.29','Paid in 30 days','On track','g')]}
+],
+feats:[{t:'Rate con to load in one step',s:'Forward the email, the load fills itself'},{t:'Rate per mile and profit',s:'Before you say yes to a broker'},{t:'Reefer temp on every load',s:'Alerts the second it drifts'},{t:'Driver hours check',s:'No truck gets a load it cannot legally finish'},{t:'Paperwork in one place',s:'BOL, POD, lumper, all tied to the load'},{t:'Invoice the moment POD lands',s:'No more waiting for Friday'}],
+wk:[{l:'Loads booked',v:'41'},{l:'Loaded miles',v:'24,300'},{l:'Empty miles',v:'11%'},{l:'Average rate per mile',v:'$2.94'},{l:'Brokers used',v:'9'}]
+}; },"Fleet": function(){ return {
+kpis:[{l:'Rolling now',v:'14 of 16',d:'1 in shop, 1 ready in Fresno'},{l:'Miles today',v:'5,710',d:'89% loaded'},{l:'Hours left, all drivers',v:'88 h',d:'Enough for the Phoenix load'},{l:'Fuel today',v:'$3,120',d:'Average 6.4 miles a gallon'}],
+trucks:[
+{u:'102',d:'Luis G.',where:'I-5 near Lebec',meta:'62 mph · 34°F · 4 h 10 m hours left · ETA 9:05 PM',s:'On time',c:'g'},
+{u:'109',d:'Harpreet S.',where:'Near Redding',meta:'58 mph · -2°F · 6 h 40 m left · ETA Tue 4 PM',s:'On time',c:'g'},
+{u:'107',d:'Jose A.',where:'Near Red Bluff',meta:'Reefer reads 36°F, set to 34°F. Driver alerted 1:52 PM',s:'Temp high',c:'r'},
+{u:'105',d:'Mike T.',where:'Selma, shipper dock',meta:'At dock 1 h 25 m. Detention starts at 2 h',s:'Loading',c:'a'},
+{u:'103',d:'Daniel M.',where:'Fresno, delivered',meta:'Empty at 3 PM · 7 h 20 m left',s:'Ready',c:'b'},
+{u:'101',d:'Ana L.',where:'Kingsburg yard',meta:'Reset done 10 AM · loads Tue 5 AM',s:'Off duty',c:'n'},
+{u:'106',d:'Ravi P.',where:'Kingsburg yard',meta:'Loads Tue 6 AM to Denver',s:'Off duty',c:'n'},
+{u:'104',d:'Carlos R.',where:'Kingsburg yard',meta:'Brakes flagged on pre-trip at 6:04 AM',s:'Parked',c:'r'}]
+}; },"Lanes": function(){ const L=(n,loads,you,mkt,p,call,c)=>({n,loads,you,mkt,p,call,c,pc:p.startsWith('-')?'#B42318':'#0E1726'});
+return {
+kpis:[{l:'Empty miles',v:'11%',vc:'#0E1726',d:'Goal under 8% by spring'},{l:'Empty trips home last week',v:'3',vc:'#B54708',d:'About $5,900 left on the table'},{l:'Return loads found today',v:'3',vc:'#067647',d:'For trucks delivering up north'},{l:'Below market loads, 90 days',v:'9',vc:'#B54708',d:'Mostly one broker'}],
+returns:[{u:'109',lane:'Seattle to Fresno, frozen food',s:'Delivers Tue 4 PM. Pickup Wed 7 AM, 12 miles away. Driver has hours',pay:'$2,890',rpm:'$3.08'},{u:'107',lane:'Portland to Sacramento, dry freight',s:'Delivers Tue 9 AM. Pickup Tue 2 PM, 8 miles away',pay:'$1,760',rpm:'$2.84'},{u:'112',lane:'Blaine to Stockton, produce',s:'Ready at the Blaine yard Wed. Pickup Wed noon',pay:'$2,540',rpm:'$2.91'}],
+lanes:[L('Fresno to Seattle','22','$3.18','$2.95','$0.82','Keep','g'),L('Kingsburg to Los Angeles','31','$3.38','$3.30','$0.74','Keep','g'),L('Reedley to Portland','14','$3.04','$2.90','$0.66','Keep','g'),L('Seattle to Fresno, return','9','$2.18','$2.70','$0.12','Find better loads','a'),L('Selma to Sacramento','12','$2.80','$2.85','$0.41','Fine','n'),L('Fresno to Phoenix','6','$2.70','$3.05','$0.38','Raise rate','a'),L('Visalia to Salt Lake City','5','$2.61','$2.95','-$0.06','Drop or raise','r'),L('Kingsburg to Denver','4','$3.27','$3.10','$0.71','Grow it','b')]
+}; },"Maintenance": function(){ const hc=h=>h>=80?'#067647':h>=60?'#B54708':'#B42318';
+const U=(u,h,open,next,cpm,s,c)=>({u,h,w:h+'%',hc:hc(h),open,next,cpm,s,c});
+return {
+kpis:[{l:'Trucks out of service at inspection',v:'45%',vc:'#B42318',d:'Goal: under 20% by March'},{l:'Open defects',v:'4',vc:'#0E1726',d:'2 found on today\'s pre-trips'},{l:'Maintenance per mile',v:'$0.17',vc:'#0E1726',d:'Fleet average, 90 days'},{l:'Days parked this month',v:'6',vc:'#B54708',d:'About $6,600 in lost loads'}],
+months:[38,52,41,60,45,50,33,48,55,42,36,28].map((v,i)=>({h:Math.round(v/60*140)+'px',c:i===11?'#1D4ED8':v>22?'#F3B4AE':'#B7E4C7',l:['J','F','M','A','M','J','J','A','S','O','N','D'][i]})),
+shop:[{day:'Mon',date:'14',t:'Unit 104 brakes',s:'Valley Truck Repair, 3 PM. Back on the road Tue morning'},{day:'Wed',date:'16',t:'Unit 108 reefer service',s:'2,000 hour service, 4 hours, done before the Thursday load'},{day:'Fri',date:'18',t:'Unit 110 tires',s:'Steer tires at 5/32. Ordered, $1,140'},{day:'Jan',date:'4',t:'Unit 111 annual inspection',s:'Booked. Paperwork goes to Documents when done'}],
+units:[U('101',92,'None','PM in 4,200 mi','$0.12','Good','g'),U('102',88,'None','PM in 2,900 mi','$0.14','Good','g'),U('103',81,'Marker light out, fixed by driver','PM in 6,100 mi','$0.15','Good','g'),U('104',41,'Brakes out of adjustment, air leak','In shop today','$0.29','Parked','r'),U('105',77,'Mud flap','PM in 1,100 mi','$0.16','Watch','a'),U('106',90,'None','PM in 5,500 mi','$0.11','Good','g'),U('107',63,'Reefer running warm','Reefer check tonight','$0.22','Watch','a'),U('108',70,'Reefer at 1,960 hours','Wed Dec 16','$0.19','Due','a'),U('109',86,'None','PM in 3,300 mi','$0.13','Good','g'),U('110',66,'Steer tires 5/32','Fri Dec 18','$0.21','Due','a'),U('111',84,'None','Annual Jan 4','$0.14','Good','g'),U('112',95,'None, new this year','PM in 7,800 mi','$0.08','Good','g'),U('113',93,'None, new this year','PM in 6,900 mi','$0.09','Good','g'),U('114',79,'Reefer door seal worn','Seal Thu','$0.12','Watch','a'),U('115',94,'None, new this year','PM in 8,200 mi','$0.08','Good','g'),U('116',91,'None, new this year','PM in 5,400 mi','$0.10','Good','g')]
+}; },"Safety": function(){ const B=(n,v,fix)=>({n,v:String(v),w:v+'%',c:v>=65?'#B42318':v>=50?'#B54708':'#067647',fix});
+const D=(n,cdl,med,drug,mvr,s,c,warn)=>({n,i:n.split(' ').map(x=>x[0]).join(''),cdl,med,drug,mvr,s,c,mc:warn?'#B42318':'#0E1726',mw:warn?'600':'400'});
+return {
+kpis:[{l:'Driver files complete',v:'16 of 18',vc:'#B54708',d:'2 medical cards expire this month'},{l:'Hours of service problems',v:'2',vc:'#0E1726',d:'Last 30 days, both form and manner'},{l:'Next filing due',v:'Jan 31',vc:'#0E1726',d:'Fuel tax, quarter 4'},{l:'Crashes on federal record',v:'1',vc:'#B54708',d:'Injury and tow away. Raises your premium'}],
+basics:[B('Unsafe driving',58,'Speeding write ups. Coaching scheduled for 2 drivers'),B('Hours of service',49,'Logbook errors, mostly fixable with ELD edits'),B('Vehicle maintenance',72,'Over the line. The Maintenance page is the fix'),B('Driver fitness',8,'Clean'),B('Drugs and alcohol',0,'Clean')],
+filings:[{n:'Fuel tax (IFTA), Q4',s:'Miles and gallons by state already added up',d:'Jan 31',c:'a'},{n:'Unified Carrier Registration',s:'2027 paid Nov 18',d:'Done',c:'g'},{n:'Truck registration (IRP)',s:'Renews with 16 units',d:'Mar 31',c:'n'},{n:'California MCP',s:'Motor carrier permit',d:'Jun 30',c:'n'},{n:'CARB clean truck check',s:'All 16 units reported',d:'Done',c:'g'},{n:'Liability insurance',s:'Benchmark Insurance, $750k, renewed Nov 18',d:'Active',c:'g'},{n:'Cargo insurance',s:'Not showing on your federal record. Brokers check this before they book you',d:'Check now',c:'r'}],
+drivers:[D('Luis Garcia','Mar 2029','Aug 2027','Clear','Clean','Complete','g'),D('Harpreet Singh','Jul 2028','May 2027','Clear','Clean','Complete','g'),D('Carlos Ruiz','Jan 2030','Dec 22','Clear','1 ticket','Expiring','r',1),D('Daniel Morales','Oct 2028','Dec 29','Clear','Clean','Expiring','r',1),D('Jose Alvarez','Feb 2029','Jun 2027','Clear','Clean','Complete','g'),D('Ana Lopez','Sep 2028','Feb 2027','Clear','Clean','Complete','g'),D('Mike Thompson','Apr 2027','Oct 2027','Random due','Clean','Test due','a'),D('Ravi Patel','Dec 2028','Apr 2027','Clear','Clean','Complete','g')]
+}; },"ColdChain": function(){ return {
+kpis:[{l:'Loads with a full temp record',v:'100%',vc:'#067647',d:'Since the app went live'},{l:'Temperature alerts this week',v:'2',vc:'#B54708',d:'Both fixed under an hour'},{l:'Rejected loads this year',v:'0',vc:'#067647',d:'A rejected load can cost you the whole load'},{l:'Pre-cool checks done',v:'41 of 41',vc:'#0E1726',d:'Photo on every one'}],
+loads:[{id:'JM-2286',n:'Kingsburg to Los Angeles, produce',t:'33.8 to 34.4°F',s:'In range',c:'g'},{id:'JM-2287',n:'Reedley to Portland, produce',t:'33.8 to 36.2°F',s:'Alert, fixed',c:'a'},{id:'JM-2288',n:'Fresno to Seattle, frozen food',t:'-2.4 to 0.3°F',s:'In range',c:'g'},{id:'JM-2281',n:'Fresno to Seattle, grapes',t:'31.6 to 32.4°F',s:'In range',c:'g'},{id:'JM-2276',n:'Selma to Denver, meat',t:'27.9 to 28.6°F',s:'In range',c:'g'}],
+rules:['Pre-cool photo before every load','Washout record per trailer','Temperature log per load','Driver food safety training on file']
+}; },"Documents": function(){ return {
+docs:[{k:'POD',t:'Signed POD, load JM-2281',s:'Valley Grape Co, Seattle. Invoice sent to broker automatically',time:'1:48 PM',st:'Filed',c:'g'},
+{k:'RC',t:'Rate con, Sun Valley Packing',s:'Created load JM-2294, Kingsburg to Denver, $3,890',time:'12:30 PM',st:'Load made',c:'b'},
+{k:'BOL',t:'Bill of lading, load JM-2286',s:'Golden State Farms. Seal number 448210 checked',time:'11:05 AM',st:'Filed',c:'g'},
+{k:'RCPT',t:'Lumper receipt, $85',s:'Jose A. in Portland. Added to his pay as money back',time:'10:42 AM',st:'Filed',c:'g'},
+{k:'FUEL',t:'Fuel ticket, Unit 109, 142 gal',s:'Counted for fuel tax, Oregon',time:'9:15 AM',st:'Filed',c:'g'},
+{k:'SHOP',t:'Valley Truck Repair invoice',s:'Unit 104 brakes estimate, $1,860. Needs your OK',time:'8:50 AM',st:'Review',c:'a'},
+{k:'DVIR',t:'Pre-trip reports, 9 trucks',s:'2 problems found, sent to Maintenance',time:'6:20 AM',st:'Filed',c:'g'}],
+missing:[{t:'POD for JM-2279',s:'Selma to Las Vegas, delivered Sat. $1,420 waiting to bill'},{t:'POD for JM-2283',s:'Mike T., delivered Sun'},{t:'Medical card, Carlos R.',s:'Expires Dec 22'}],
+folders:[{n:'Loads',c:'1,284 files'},{n:'Drivers',c:'13 files'},{n:'Trucks',c:'11 files'},{n:'Insurance',c:'6 files'},{n:'Permits',c:'9 files'},{n:'Shop',c:'412 files'}]
+}; },"Settlements": function(){ const R=(n,loads,mi,type,gross,ded,net,s,c)=>({n,loads,mi,type,gross,ded,net,s,c});
+return {
+kpis:[{l:'Driver pay this week',v:'$16,940',d:'18 drivers, paid Friday'},{l:'Driver pay per mile',v:'$0.67',d:'Fleet average'},{l:'Ready to approve',v:'16 of 18',d:'2 waiting on a signed POD'},{l:'Time to run payroll',v:'4 min',d:'Was most of Thursday night'}],
+rows:[R('Luis Garcia','4','2,310','$0.68 a mile','$1,571','Fuel advance $200','$1,371','Approve','b'),R('Harpreet Singh','3','2,880','$0.70 a mile','$2,016','None','$2,016','Approve','b'),R('Jose Alvarez','3','2,140','$0.66 a mile','$1,412','Lumper $85 paid back','$1,497','Approve','b'),R('Ana Lopez','4','1,960','25% of load','$1,640','Fuel advance $150','$1,490','Approve','b'),R('Ravi Patel','3','2,410','$0.68 a mile','$1,639','Escrow $50','$1,589','Approve','b'),R('Daniel Morales','4','2,020','$0.66 a mile','$1,333','None','$1,333','Approve','b'),R('Mike Thompson','3','1,600','$0.65 a mile','$1,040','Advance $300','$740','POD missing','a'),R('Tony Vargas','3','1,320','$0.65 a mile','$858','Cash advance $50','$808','POD missing','a')],
+rules:[{l:'Company drivers',v:'$0.65 to $0.70 a mile'},{l:'Owner operator',v:'25% of the load'},{l:'Detention',v:'$25 an hour after 2 h'},{l:'Layover',v:'$150 a day'},{l:'Extra stop',v:'$50'}]
+}; },"Money": function(){ const money=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const data=[['101',21800,6600,5300,4100,900,8100],['102',23400,7000,5700,4100,1100,8350],['103',20100,6200,4900,4100,1300,7600],['104',12600,3900,3100,4100,4800,4950],['105',18200,5800,4500,4100,1500,7000],['106',22900,6900,5600,4100,700,8200],['107',19800,6300,4800,4100,2900,7400],['108',18900,6100,4600,4100,2200,7100],['109',24700,7300,6000,4100,900,8600],['110',16400,5400,4000,4100,2600,6500],['111',20600,6300,5000,4100,1000,7700],['112',22100,6500,5400,4600,300,8000],['113',21400,6400,5200,4600,400,7800],['114',19900,6200,4900,4600,900,7400],['115',22800,6700,5500,4600,300,8200],['116',20300,6100,5000,4600,500,7500]];
+const ps=data.map(d=>d[1]-d[2]-d[3]-d[4]-d[5]); const mx=Math.max(...ps); const rev=data.reduce((a,d)=>a+d[1],0); const prof=ps.reduce((a,p)=>a+p,0);
+return {
+kpis:[{l:'Revenue, November',v:money(rev),vc:'#0E1726',d:'Up 6% on October'},{l:'Profit, November',v:money(prof),vc:'#067647',d:Math.round(prof/rev*100)+'% margin. Unit 104 lost $3,300'},{l:'Cash in the bank',v:'$38,900',vc:'#0E1726',d:'Covers 2.1 weeks of costs'},{l:'Owed to you',v:'$61,300',vc:'#B54708',d:'Average broker pays in 33 days'}],
+aging:[['Under 30 days','$44,640',73,'#067647'],['30 to 45 days','$11,800',19,'#E8A33D'],['45 to 60 days','$4,860',8,'#B42318'],['Over 60 days','$0',0,'#5A6475']].map(a=>({l:a[0],v:a[1],w:a[2]+'%',c:a[3]})),
+brokers:[{n:'Sun Valley Packing',open:'$14,200',days:'24 days',s:'Pays fast',c:'g'},{n:'Golden State Farms',open:'$9,850',days:'28 days',s:'Pays fast',c:'g'},{n:'Pacific Cold Chain',open:'$12,400',days:'31 days',s:'Normal',c:'n'},{n:'Desert Fresh',open:'$8,300',days:'37 days',s:'Slow',c:'a'},{n:'Valley Grape Co',open:'$11,690',days:'30 days',s:'Normal',c:'n'},{n:'Summit Produce Brokers',open:'$4,860',days:'41 days late',s:'Reminder ready',c:'r'}],
+trucks:data.map((d,i)=>({u:d[0],rev:money(d[1]),fuel:money(d[2]),drv:money(d[3]),fix:money(d[4]),rep:money(d[5]),p:money(ps[i]),ppm:(ps[i]<0?'-$':'$')+Math.abs(ps[i]/d[6]).toFixed(2),w:Math.max(4,Math.round(ps[i]/mx*100))+'%',c:ps[i]<0?'#B42318':ps[i]<3000?'#B54708':'#067647'}))
+}; },"Growth": function(){ const bars=[['Oct 2022','4',4,0],['Feb 2026','13',13,0],['Dec 2026','18',18,0],['End of 2027','28',28,1],['End of 2028','40',40,1]];
+return {
+bars:bars.map(b=>({l:b[0],v:b[1],h:Math.round(b[2]/40*170)+'px',c:b[3]?'#F5F8FF':'#0B2545',bd:b[3]?'2px dashed #1D4ED8':'none',tc:b[3]?'#1D4ED8':'#0E1726'})),
+own:[{t:'You own the code',s:'Handed over in your name, with full rights to change it'},{t:'You own the data',s:'Every load, driver and dollar, exportable any time'},{t:'Your own servers and logins',s:'Separate from every other company we build for'},{t:'Room to grow',s:'New screens get added as the fleet grows, nothing rebuilt'}],
+phases:[{when:'FIRST 30 DAYS',t:'Run the day',tag:'Start here',c:'b',bg:'#F5F8FF',items:['Dispatch and load board','Driver phone app with pre-trip check','Maintenance and shop schedule','Documents read and filed by themselves']},
+{when:'MONTHS 2 TO 3',t:'Run the money',tag:'Next',c:'n',bg:'#FFFFFF',items:['Driver pay in minutes','Invoices sent the moment a POD lands','Profit by truck, lane and broker','Fuel tax added up for you']},
+{when:'MONTHS 4 TO 12',t:'Grow without chaos',tag:'Then',c:'n',bg:'#FFFFFF',items:['Return load finder for trucks up north','Shipper portal with live tracking','Safety score coaching per driver','Hiring and onboarding for new drivers']}],
+tools:[{n:'Your ELD',s:'Hours, GPS and engine data'},{n:'Reefer units',s:'Live temperature'},{n:'DAT and Truckstop',s:'Load boards and market rates'},{n:'QuickBooks',s:'Books stay in sync'},{n:'Fuel cards',s:'Every gallon by truck and state'},{n:'Factoring',s:'Send invoices for fast pay'},{n:'Text and email',s:'Updates to drivers and brokers'},{n:'Google Maps',s:'Routes and ETAs'}]
+}; },"Driver": function(){ return { homeC: '#1D4ED8', payC: '#5A6475', checks: ['Brakes and air lines','Tires and lights','Reefer set to 34°F','Logbook current'] }; },"DriverPay": function(){ return { homeC: '#5A6475', payC: '#1D4ED8', loads: [{n:'Kingsburg to Los Angeles',m:'Mon · 230 mi',p:'$156'},{n:'Fresno to Seattle',m:'Tue to Wed · 905 mi',p:'$615'},{n:'Selma to Sacramento',m:'Thu · 175 mi',p:'$119'},{n:'Visalia to Portland',m:'Fri to Sat · 1,000 mi',p:'$681'}] }; },"Sidebar": function(){ const a = this.props.active ?? 'home';
+const base = 'display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 14px; ';
+const mk = (id, label, href, badge, badgeColor) => ({
+label, href, badge: badge || '', badgeColor: badgeColor || '#9FB0C8',
+style: base + (a === id ? 'background: #1D4ED8; color: #FFFFFF; font-weight: 600' : 'color: #D6DEEA')
+});
+return { groups: [
+{ label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC')] },
+{ label: 'KEEP ROLLING', items: [mk('maint','Maintenance','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety and compliance','#/Safety','3','#FDBA74'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents')] },
+{ label: 'MONEY', items: [mk('pay','Driver pay','#/Settlements'), mk('money','Accounting','#/Money')] },
+{ label: 'GROW', items: [mk('growth','Your next three years','#/Growth')] },
+{ label: 'DRIVER APP', items: [mk('driver','Open the driver app','#/Driver')] }
+] }; } };
+const TITLES={"Main": "Command center", "Dispatch": "Dispatch and loads", "Fleet": "Live fleet", "Lanes": "Lanes and backhauls", "Maintenance": "Maintenance", "Safety": "Safety and compliance", "ColdChain": "Cold chain", "Documents": "Documents", "Settlements": "Driver pay", "Money": "Accounting", "Growth": "Your next three years", "Driver": "Driver app", "DriverPay": "Driver pay stub"};
+function look(scope,path){ if(path==='true')return true; if(path==='false')return false; if(/^-?\d+(\.\d+)?$/.test(path))return +path; return path.split('.').reduce((o,k)=>o==null?undefined:o[k],scope); }
+const HOLE=/\{\{\s*([\w.$-]+)\s*\}\}/g;
+function interp(str,scope){ return str.replace(HOLE,(m,p)=>{const v=look(scope,p);return v==null?'':String(v);}); }
+function proc(node,scope){
+ if(node.nodeType===3){ if(node.nodeValue.includes('{{'))node.nodeValue=interp(node.nodeValue,scope); return; }
+ if(node.nodeType!==1)return;
+ const tag=node.tagName;
+ if(tag==='SC-FOR'){
+  const list=look(scope,node.getAttribute('list').replace(/[{}\s]/g,''))||[]; const as=node.getAttribute('as')||'item';
+  const frag=document.createDocumentFragment();
+  list.forEach((it,i)=>{ const sc=Object.create(scope); sc[as]=it; sc.$index=i; const f=document.createDocumentFragment(); node.childNodes.forEach(c=>f.appendChild(c.cloneNode(true))); [...f.childNodes].forEach(c=>proc(c,sc)); frag.appendChild(f); });
+  node.replaceWith(frag); return;
+ }
+ if(tag==='SC-IF'){ const v=look(scope,node.getAttribute('value').replace(/[{}\s]/g,'')); if(!v){node.remove();return;} const f=document.createDocumentFragment(); [...node.childNodes].forEach(c=>f.appendChild(c)); [...f.childNodes].forEach(c=>proc(c,scope)); node.replaceWith(f); return; }
+ if(tag==='DC-IMPORT'){ node.replaceWith(renderTpl(node.getAttribute('name'),{active:node.getAttribute('active')})); return; }
+ for(const a of [...node.attributes]){ if(a.value.includes('{{'))node.setAttribute(a.name,interp(a.value,scope)); }
+ [...node.childNodes].forEach(c=>proc(c,scope));
+}
+function renderTpl(name,props){
+ const t=document.getElementById('t-'+name); const frag=t.content.cloneNode(true);
+ const vals=VALS[name].call({props:props||{}});
+ [...frag.childNodes].forEach(c=>proc(c,vals)); return frag;
+}
+const ACTIVE={Main:'home',Dispatch:'dispatch',Fleet:'fleet',Lanes:'lanes',Maintenance:'maint',Safety:'safety',ColdChain:'cold',Documents:'docs',Settlements:'pay',Money:'money',Growth:'growth',Driver:'driver',DriverPay:'driver'};
+function route(){
+ let name=(location.hash.replace(/^#\/?/,'')||'Main'); if(!VALS[name]||name==='Sidebar')name='Main';
+ const app=document.getElementById('app'); app.innerHTML='';
+ const wrap=document.createElement('div'); wrap.className='fade';
+ if(name==='Driver'||name==='DriverPay'){
+  const pw=document.createElement('div'); pw.className='phonewrap';
+  const back=document.createElement('a'); back.href='#/Main'; back.className='backlink'; back.textContent='Back to the office view';
+  const sh=document.createElement('div'); sh.className='shell'; sh.appendChild(renderTpl(name));
+  pw.appendChild(back); pw.appendChild(sh); wrap.appendChild(pw);
+ } else wrap.appendChild(renderTpl(name));
+ app.appendChild(wrap);
+ document.getElementById('mtitle').textContent=TITLES[name]||'JM Freightways';
+ document.title=(TITLES[name]||'JMF')+' · JM Freightways';
+ const dp=document.getElementById('drawerPanel'); dp.innerHTML=''; dp.appendChild(renderTpl('Sidebar',{active:ACTIVE[name]}));
+ document.getElementById('drawer').classList.remove('open');
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a&&a.getAttribute('href')==='#'){e.preventDefault();} });
+document.getElementById('menu').onclick=()=>document.getElementById('drawer').classList.add('open');
+document.getElementById('drawer').onclick=e=>{ if(e.target.id==='drawer')e.currentTarget.classList.remove('open'); };
+window.addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
