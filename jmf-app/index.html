@@ -65,6 +65,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 .card:has(.th) .row:hover{background:#F7F9FC}
 .kcard{cursor:pointer}.kcard:hover{border-color:#B9C8E8!important;box-shadow:0 6px 18px rgba(11,37,69,.08)}
 .sb-search{width:calc(100% - 8px);box-sizing:border-box;background:#13305A;border:1px solid #1D3C66;border-radius:8px;padding:9px 12px;font:13px Inter,sans-serif;color:#fff;margin:0 4px 14px}
+.wrap{align-items:stretch!important}
+.drv{min-height:100vh;background:#F4F5F7;font-family:Inter,sans-serif}
+.drvtop{display:flex;align-items:center;gap:12px;padding:14px 28px;background:#0B2545;color:#fff;font-size:15px;font-weight:600}
+.drvtop a{margin-left:auto;color:#FDBA74;text-decoration:none;font-size:14px}
+.drvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1080px;margin:0 auto;padding:32px 24px;align-items:start}
+.drvgrid > div > div{width:auto!important;height:auto!important;background:transparent!important}
+.drvgrid > div > div > div:last-child{display:none!important}
+.drvgrid > div > div > div:first-child{padding:0!important;overflow:visible!important}
+.drvgrid svg[aria-label="JMF logo"]{display:none}
 .sb-search::placeholder{color:#8FA3C0}
 .sbwrap nav a{transition:background .12s,color .12s}
 .sbwrap nav a:hover,#drawer nav a:hover{background:#13305A}
@@ -104,6 +113,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
  .card:has(.th){overflow-x:auto;-webkit-overflow-scrolling:touch}
  .card:has(.th) .th, .card:has(.th) .row{min-width:720px}
  .card > div:first-child{flex-wrap:wrap;gap:4px 10px}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .wrap > *{flex-basis:100%!important}
  .phonewrap{padding:0;background:#F4F5F7;justify-content:flex-start}
  .phonewrap .shell{border:0;border-radius:0;box-shadow:none;width:100%}
@@ -248,7 +258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 <rect x="103" y="192" width="34" height="22" rx="6" fill="#B42318"></rect><text x="120" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">107</text>
 <rect x="182" y="384" width="34" height="22" rx="6" fill="#067647"></rect><text x="199" y="399" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">102</text>
 <rect x="133" y="311" width="34" height="22" rx="6" fill="#B54708"></rect><text x="150" y="326" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">105</text>
-<rect x="125" y="352" width="80" height="22" rx="6" fill="#0B2545"></rect><text x="165" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Yard, 3 units</text>
+<rect x="35" y="336" width="84" height="22" rx="6" fill="#0B2545"></rect><text x="77" y="351" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Yard, 3 units</text>
 </svg>
 <div style="display: flex; gap: 16px; padding: 12px 18px; font-size: 12px; color: #3A4352; flex-wrap: wrap"><span><span style="color: #067647; font-weight: 700">■</span> On time</span><span><span style="color: #B54708; font-weight: 700">■</span> Loading</span><span><span style="color: #B42318; font-weight: 700">■</span> Needs attention</span><span>Dashed: this month's lanes</span></div>
 </section>
@@ -311,10 +321,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 </div>
 <div class="wrap">
 <section class="card" style="flex: 2 1 440px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Roadside inspections, trucks put out of service</h2><span class="mut">Last 12 months</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="h2">Roadside inspections, trucks put out of service</h2><span class="mut">Last 12 months · dashed line is the 22% national average</span></div>
 <div style="display: flex; align-items: flex-end; gap: 8px; height: 160px; margin-top: 18px; position: relative; border-bottom: 1px solid #E3E6EB">
 <div style="position: absolute; left: 0; right: 0; bottom: 48px; border-top: 2px dashed #5A6475"></div>
-<div style="position: absolute; right: 0; bottom: 52px; font-size: 11px; color: #3A4352; background: #fff; padding: 0 4px">National average 22%</div>
 <sc-for list="{{months}}" as="m" hint-placeholder-count="12"><div style="flex: 1; height: {{m.h}}; background: {{m.c}}; border-radius: 4px 4px 0 0"></div></sc-for>
 </div>
 <div style="display: flex; gap: 8px; margin-top: 6px"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><div style="flex: 1; text-align: center; font-size: 10px; color: #5A6475">{{m.l}}</div></sc-for></div>
@@ -539,7 +548,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 </section>
 <section class="card">
 <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Connects to what you already use</h2><span class="mut">Nothing to retype, nothing to switch off on day one</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px">
+<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px">
 <sc-for list="{{tools}}" as="t" hint-placeholder-count="8"><div style="background: #F7F8FA; border-radius: 10px; padding: 12px 14px"><div style="font-weight: 600; font-size: 14px">{{t.n}}</div><div class="mut" style="margin-top: 2px">{{t.s}}</div></div></sc-for>
 </div>
 </section>
@@ -606,7 +615,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 <svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#FFFFFF"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#0B2545">JMF</text></svg>
 <div><div style="font-weight: 700; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">JM Freightways</div><div style="font-size: 11px; color: #9FB0C8">Kingsburg, California</div></div>
 </div>
-<input class="sb-search" type="search" placeholder="Search loads, trucks, drivers" aria-label="Search">
+<input class="sb-search" type="search" placeholder="Search" aria-label="Search">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <div style="font-size: 11px; font-weight: 600; color: #8296B3; padding: 12px 10px 6px; letter-spacing: 0.04em">{{g.label}}</div>
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
@@ -747,8 +756,7 @@ return { groups: [
 { label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC')] },
 { label: 'KEEP ROLLING', items: [mk('maint','Maintenance','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety and compliance','#/Safety','3','#FDBA74'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents')] },
 { label: 'MONEY', items: [mk('pay','Driver pay','#/Settlements'), mk('money','Accounting','#/Money')] },
-{ label: 'GROW', items: [mk('growth','Your next three years','#/Growth')] },
-{ label: 'DRIVER APP', items: [mk('driver','Open the driver app','#/Driver')] }
+{ label: 'GROW', items: [mk('growth','Your next three years','#/Growth')] }
 ] }; } };
 const TITLES={"Main": "Command center", "Dispatch": "Dispatch and loads", "Fleet": "Live fleet", "Lanes": "Lanes and backhauls", "Maintenance": "Maintenance", "Safety": "Safety and compliance", "ColdChain": "Cold chain", "Documents": "Documents", "Settlements": "Driver pay", "Money": "Accounting", "Growth": "Your next three years", "Driver": "Driver app", "DriverPay": "Driver pay stub"};
 function look(scope,path){ if(path==='true')return true; if(path==='false')return false; if(/^-?\d+(\.\d+)?$/.test(path))return +path; return path.split('.').reduce((o,k)=>o==null?undefined:o[k],scope); }
@@ -820,6 +828,13 @@ function route(){
  if(!allowed(role,name)){ name=ROLES[role].land; history.replaceState(null,'','#/'+name); }
  const wrap=document.createElement('div'); wrap.className='fade';
  if(name==='Driver'||name==='DriverPay'){
+  if(window.innerWidth>860){
+   const d=document.createElement('div'); d.className='drv';
+   d.innerHTML='<div class="drvtop"><img src="/icon-light.svg" width="30" height="30" alt=""><span>Driver app</span><span style="color:#9FB0C8;font-weight:400">Luis G. · Unit 102</span><a href="'+(role==='driver'?'#/logout':'#/Main')+'">'+(role==='driver'?'Sign out':'Back to office')+'</a></div>';
+   const g=document.createElement('div'); g.className='drvgrid';
+   ['Driver','DriverPay'].forEach(n=>{ const c=document.createElement('div'); c.appendChild(renderTpl(n)); g.appendChild(c); });
+   d.appendChild(g); wrap.appendChild(d); app.appendChild(wrap); enhance(app,name); document.title='Driver app · JM Freightways'; window.scrollTo(0,0); return;
+  }
   const pw=document.createElement('div'); pw.className='phonewrap';
   const back=document.createElement('a'); back.className='backlink';
   if(role==='driver'){ back.href='#/logout'; back.textContent='Sign out'; } else { back.href='#/Main'; back.textContent='Back to the office view'; }
