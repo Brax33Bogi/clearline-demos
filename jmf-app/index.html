@@ -74,6 +74,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 .drvgrid > div > div > div:last-child{display:none!important}
 .drvgrid > div > div > div:first-child{padding:0!important;overflow:visible!important}
 .drvgrid svg[aria-label="JMF logo"]{display:none}
+.kpis .card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.kpis .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,37,69,.07);border-color:#D3DAE5}
+.live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 9px;border-radius:999px;background:#E8F7EE;color:#085D3A;font-size:11px;font-weight:600;vertical-align:1px}
+.live i{width:6px;height:6px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 0 rgba(18,183,106,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 7px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
+@media (prefers-reduced-motion:reduce){.live i,.fade{animation:none}}
 .sb-search::placeholder{color:#8FA3C0}
 .sbwrap nav a{transition:background .12s,color .12s}
 .sbwrap nav a:hover,#drawer nav a:hover{background:#13305A}
@@ -159,6 +166,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1D4E
 </sc-for>
 </div>
 <div style="display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #EEF0F3; font-size: 13px"><span class="mut" style="font-size: 13px">Profit per mile this week</span><span style="font-weight: 600">$0.61</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 12px; margin-top: 12px; border-top: 1px solid #EEF0F3; font-size: 13px"><span class="mut" style="font-size: 13px">Fuel this week</span><span style="font-weight: 600">$14,980</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 12px; margin-top: 12px; border-top: 1px solid #EEF0F3; font-size: 13px"><span class="mut" style="font-size: 13px">Empty miles</span><span style="font-weight: 600">11%</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 12px; margin-top: 12px; border-top: 1px solid #EEF0F3; font-size: 13px"><span class="mut" style="font-size: 13px">Best week this quarter</span><span style="font-weight: 600; color: #067647">This one</span></div>
 </section>
 </div>
 <div class="wrap">
@@ -865,6 +875,8 @@ function loadDetail(card){
 const TOASTS={'Book shop':'<b>Booked.</b> Valley Truck Repair, today 3 PM. Carlos R. notified','Assign':'<b>Assigned.</b> Unit 103 takes Fresno to Phoenix','Assign Unit 103':'<b>Assigned.</b> Unit 103 takes Fresno to Phoenix. Driver notified','Review':'<b>Reminder ready.</b> Opens the draft to Summit Produce','See files':'Opening driver files','Chase':'<b>Asked.</b> Drivers got a POD reminder on their phone','Book it':'<b>Booked.</b> Return load added and sent to the driver','Approve 16 and pay':'<b>Approved.</b> 16 drivers paid Friday by direct deposit','Ask driver':'<b>Sent.</b> Driver asked on the app','Send invoices':'<b>Sent.</b> 4 invoices out to brokers','Find return loads':'Searching load boards for trucks up north','Arrived':'<b>Checked in.</b> Receiver and dispatch notified','Report a problem with a photo':'Camera opens on the phone'};
 function enhance(app,name){
  app.querySelectorAll('a').forEach(a=>{ const tx=a.textContent.trim(); if(tx==='New load'){ a.onclick=e=>{e.preventDefault();newLoad();}; } });
+ const kick=app.querySelector('main .mut'); if(kick&&!kick.querySelector('.live'))kick.insertAdjacentHTML('beforeend','<span class="live"><i></i>Live</span>');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) app.querySelectorAll('.kv').forEach(el=>{ const t=el.childNodes[0]; if(!t||t.nodeType!==3)return; const m=t.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/); if(!m||/[A-Za-z]/.test(m[1]))return; const target=parseFloat(m[2].replace(/,/g,'')); if(!isFinite(target)||target===0)return; const dec=(m[2].split('.')[1]||'').length, comma=m[2].includes(','); const t0=performance.now(), D=650; const fmt=v=>{ let s=v.toFixed(dec); if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}); return m[1]+s+m[3]; }; const step=now=>{ const p=Math.min(1,(now-t0)/D), e=1-Math.pow(1-p,3); t.nodeValue=fmt(target*e); if(p<1)requestAnimationFrame(step); else t.nodeValue=m[0]; }; requestAnimationFrame(step); });
  if(name==='Dispatch') app.querySelectorAll('main .card').forEach(c=>{ if(c.parentElement&&c.parentElement.style.background&&c.querySelector('span')&&/JM-\d+/.test(c.innerText)){ c.classList.add('kcard'); c.onclick=()=>loadDetail(c); } });
 }
 document.addEventListener('click',e=>{ const a=e.target.closest('a'); if(!a)return; if(a.getAttribute('href')==='#'){ e.preventDefault(); if(a.textContent.trim()==='New load')return; const tx=a.textContent.trim().split('\n')[0]; toast(TOASTS[tx]||('<b>'+tx+'.</b> Works live in the full build')); } });
