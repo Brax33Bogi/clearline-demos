@@ -184,6 +184,54 @@ main .card{box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,18,32,.04)!importa
 #login .lp .big{font-weight:600!important;letter-spacing:-0.04em!important}
 #mtop{background:var(--navy)}
 @media (max-width:860px){.row > .pill[style*="104px"]{width:100%!important;order:-1} main{padding:20px 16px 44px!important} main h1{font-size:23px!important}}
+
+/* plain titles */
+main h1{font-size:26px!important}
+.sub{color:var(--ink2);font-size:14px;margin-top:6px;display:flex;align-items:center;gap:10px}
+main > div:first-child .mut:first-child{display:flex;align-items:center;gap:10px}
+.live{margin-left:0}
+/* KPI strip: one surface, hairline dividers */
+.kpis{gap:0!important;background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,18,32,.04);overflow:hidden}
+.kpis .card{box-shadow:none!important;border-radius:0!important;background:transparent;border-left:1px solid var(--line)!important}
+.kpis .card:first-child{border-left:0!important}
+.kpis .card:hover{transform:none!important;box-shadow:none!important;background:#FBFBFA}
+.kv{font-size:28px}
+@media (max-width:860px){.kpis .card:nth-child(odd){border-left:0!important}.kpis .card:nth-child(n+3){border-top:1px solid var(--line)!important}}
+/* orb */
+.orb{position:relative;width:22px;height:22px;flex:none;border-radius:50%;background:conic-gradient(from 0deg,#F26B1D,#FFB37A,#0A1A30,#3B6FE0,#F26B1D);animation:spin 6s linear infinite;box-shadow:0 0 0 1px rgba(255,255,255,.6) inset}
+.orb i{position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#fff 18%,rgba(255,255,255,.0) 60%),radial-gradient(circle,#FFE6D6,#F26B1D 70%);filter:blur(.3px);animation:breathe 2.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(.86);opacity:.9}50%{transform:scale(1);opacity:1}}
+.thinking .orb{animation-duration:1.1s}.thinking .orb i{animation-duration:.7s}
+/* inline bar on Today */
+.aibar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;cursor:text;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px var(--line),0 8px 24px -16px rgba(11,18,32,.25);transition:box-shadow .2s,transform .2s;font-family:Geist,sans-serif}
+.aibar:hover{box-shadow:0 0 0 1px rgba(242,107,29,.35),0 10px 30px -14px rgba(242,107,29,.35)}
+.aibar:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.aiph{font-size:15px;color:var(--ink);font-weight:500}.aiex{color:var(--ink3);font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+kbd{font:500 11px "Geist Mono",monospace;color:var(--ink3);background:#F3F3F1;border-radius:6px;padding:3px 7px;box-shadow:inset 0 -1px 0 rgba(11,18,32,.08)}
+@media (max-width:860px){.aiex,.aibar kbd{display:none}}
+/* palette */
+.aiov{position:fixed;inset:0;z-index:90;background:rgba(10,26,48,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;animation:fade .16s ease-out}
+.aibox{width:640px;max-width:100%;background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(11,18,32,.08),0 30px 80px -20px rgba(10,26,48,.45);overflow:hidden;font-family:Geist,sans-serif;animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.aiin{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.aiin .orb{width:26px;height:26px}
+.aiin input{flex:1;border:0;outline:0;font:500 17px Geist,sans-serif;color:var(--ink);background:none;letter-spacing:-0.01em}
+.aiin input::placeholder{color:#A0A7B2}
+.aiout{padding:12px 12px 14px;min-height:120px}
+.aih{font:500 10.5px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:6px 8px 8px}
+.aisug{all:unset;display:block;box-sizing:border-box;width:100%;padding:10px 10px;border-radius:9px;font-size:14.5px;color:var(--ink);cursor:pointer}
+.aisug:hover,.aisug:focus-visible{background:#F6F5F2}
+.aidrop{margin:10px 8px 0;padding:12px;border-radius:10px;border:1px dashed #D7D3CC;color:var(--ink3);font-size:13px;text-align:center}
+.aithink{display:flex;gap:6px;padding:22px 12px}.aithink span{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:dot 1s infinite ease-in-out}.aithink span:nth-child(2){animation-delay:.15s}.aithink span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.aians{padding:8px 10px}.aiah,.aiab,.aiacts{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.aiah{font-size:18px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.aiab{font-size:14.5px;line-height:1.55;color:var(--ink2);margin-top:6px}.aiab b{color:var(--ink);font-weight:600}
+.aiacts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.aiacts button{cursor:pointer;font-family:Geist,sans-serif;font-size:13.5px;border:0}
+.sb-search{cursor:pointer;text-align:left}
+.sb-search:hover{background-color:rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.orb,.orb i,.aithink span{animation:none}}
 </style>
 </head>
 <body>
@@ -678,7 +726,7 @@ main .card{box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,18,32,.04)!importa
 <svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="10" fill="#FFFFFF"></rect><g transform="translate(19 22) skewX(-9)"><text x="0" y="0" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.2" fill="#0B2545">JMF</text></g><path d="M9.5 28.5 H25.5 L29 25" fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <div><div style="font-weight: 700; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">JM Freightways</div><div style="font-size: 11px; color: #9FB0C8">Kingsburg, California</div></div>
 </div>
-<input class="sb-search" type="search" placeholder="Search" aria-label="Search">
+<input class="sb-search" type="text" readonly placeholder="Ask JMF anything" aria-label="Ask JMF anything">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <div style="font-size: 11px; font-weight: 600; color: #8296B3; padding: 12px 10px 6px; letter-spacing: 0.04em">{{g.label}}</div>
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
@@ -877,7 +925,7 @@ function renderLogin(app){
 }
 function renderTplStatic(name){ return document.getElementById('t-'+name).content.cloneNode(true); }
 function route(){
- document.querySelectorAll('.ovl').forEach(o=>o.remove());
+ document.querySelectorAll('.ovl,.aiov').forEach(o=>o.remove());
  let h=location.hash.replace(/^#\/?/,'');
  if(h.startsWith('as/')){ const r=h.slice(3); if(ROLES[r]){ setRole(r); location.replace('#/'+ROLES[r].land); return; } }
  if(h==='logout'){ setRole(null); location.replace('#/login'); return; }
@@ -986,6 +1034,47 @@ Object.assign(ROLES.dispatch,{allow:ROLES.dispatch.allow.concat(['Locations','Br
 Object.assign(ROLES.shop,{allow:ROLES.shop.allow.concat(['Incidents','Expenses'])});
 })();
 
+/* ===== JMF AI bar: ask or tell the app anything ===== */
+(function(){
+const ORB='<span class="orb"><i></i></span>';
+const SUG=[['Who owes me money?','money'],['Where is Unit 107?','truck'],['Book Fresno to Phoenix on 103','book'],['What needs me today?','today']];
+function ans(q){
+ const t=q.toLowerCase(), u=(t.match(/\b1(0\d|1[0-6])\b/)||[])[0];
+ if(/book|add (a )?load|new load|assign/.test(t)) return {h:'Load drafted. Fresno to Phoenix, today 4 PM.',b:'Best truck is <b>Unit 103, Daniel M.</b> Empty 4 miles from pickup with 7 h 20 m of drive time left. $2,450 pays $3.12 a mile and adds $1,180 profit to the week.',a:[['Book it on 103','Booked. JM-2291 sent to Daniel M. on Unit 103'],['Open Loads','#/Dispatch']]};
+ if(/owe|late|unpaid|invoice|receiv|collect/.test(t)) return {h:'$61,300 is owed to you.',b:'Two invoices are past 30 days, both <b>Summit Produce Brokers</b>, $4,860 and 41 days late. Everyone else is on time. A polite reminder is written.',a:[['Send the reminder','Reminder sent to Summit Produce Brokers'],['Open Invoices','#/Invoices']]};
+ if(/insur|cargo|coi/.test(t)) return {h:'Cargo insurance is not on your federal record.',b:'Brokers check this before they book you. Liability with Benchmark Insurance is fine at $750k. One call to Benchmark adds the cargo filing.',a:[['Email Benchmark for me','Draft ready for Benchmark Insurance'],['Open Safety','#/Safety']]};
+ if(/inspect|out of service|safety|csa|dot/.test(t)) return {h:'45% of your inspections end out of service.',b:'The national rate is 22%. Most are brakes and lights, which the daily pre-trip on the driver app now catches. Unit 104 failed today.',a:[['Book Unit 104 in the shop','Booked. Valley Truck Repair, today 3 PM'],['Open Safety','#/Safety']]};
+ if(u==='107'||/temp|reefer|warm|cold/.test(t)) return {h:'Unit 107 is outside Coalinga, running a little warm.',b:'Jose A., Reedley to Portland, delivers Tue 9 AM. Reefer reads <b>36°F against 34°F</b>. Driver was told to check the door seal at the next stop.',a:[['Text Jose','Message sent to Jose A.'],['Open Cold chain','#/ColdChain']]};
+ if(u==='104'||/repair|shop|brake|maint|service/.test(t)) return {h:'Unit 104 is parked. Brakes failed pre-trip.',b:'Every parked day costs about $1,100 in lost loads. Valley Truck Repair can take it at 3 PM, estimate $1,860. Back on the road Tuesday.',a:[['Book 3 PM and approve','Booked and approved, $1,860'],['Open Repairs','#/Maintenance']]};
+ if(u) return {h:'Unit '+u+' is rolling and on time.',b:'Live on the map with ETA, reefer reading and drive hours left. Tap through for its full history, costs and profit.',a:[['Open Trucks','#/Fleet']]};
+ if(/pay|settle|payroll|driver/.test(t)) return {h:'Driver pay this week is $16,940.',b:'16 of 18 settlements are ready. 2 wait on a signed POD. Fuel advances and escrow are already taken out.',a:[['Approve 16 and pay','Approved. 16 drivers paid Friday'],['Open Driver pay','#/Settlements']]};
+ if(/profit|money|made|revenue|week|how are we|doing/.test(t)) return {h:'Best week this quarter. $71,480 in.',b:'Profit is <b>$0.61 a mile</b>. Fresno to Seattle is your best lane, Selma to Sacramento your worst. Unit 104 lost money this month.',a:[['Open Accounting','#/Money']]};
+ if(/fuel|ifta|expense|receipt/.test(t)) return {h:'$31,470 on fuel in December.',b:'$0.71 a mile. Fuel tax is added up by state as you go, Q4 is due Jan 31. Two receipts are missing and drivers got a reminder.',a:[['Open Expenses','#/Expenses']]};
+ if(/today|need|attention|first|what.*do/.test(t)) return {h:'Five things, sorted by money at risk.',b:'1. Cargo insurance filing. 2. Unit 104 brakes. 3. Fresno to Phoenix has no truck. 4. Summit Produce is 41 days late. 5. Three PODs missing.',a:[['Open Today','#/Main']]};
+ const hit=Object.entries(TITLES).find(([k,v])=>t.includes(v.toLowerCase().split(' ')[0]));
+ if(hit) return {h:'Opening '+hit[1]+'.',b:'',go:'#/'+hit[0]};
+ return {h:'Got it.',b:'In your live app this runs on your own data: book loads, send invoices, answer anything about your trucks, drivers and money. Try one of these.',a:SUG.slice(0,3).map(s=>[s[0],'ask:'+s[0]])};
+}
+function open(prefill){
+ document.querySelectorAll('.aiov').forEach(o=>o.remove());
+ const o=document.createElement('div'); o.className='aiov';
+ o.innerHTML='<div class="aibox" role="dialog" aria-label="Ask JMF"><form class="aiin">'+ORB+'<input id="aiq" autocomplete="off" placeholder="Ask or tell JMF anything" aria-label="Ask or tell JMF anything"><kbd>esc</kbd></form><div class="aiout"><div class="aih">Try</div>'+SUG.map(s=>'<button class="aisug" type="button">'+s[0]+'</button>').join('')+'<div class="aidrop">Or drop a rate con here. It reads it and builds the load.</div></div></div>';
+ document.body.appendChild(o);
+ const inp=o.querySelector('#aiq'), out=o.querySelector('.aiout');
+ o.onclick=e=>{ if(e.target===o)o.remove(); const sg=e.target.closest('.aisug'); if(sg){inp.value=sg.textContent;run();} const ac=e.target.closest('[data-act]'); if(ac){ const v=ac.dataset.act; if(v.startsWith('#/')){o.remove();location.hash=v;} else if(v.startsWith('ask:')){inp.value=v.slice(4);run();} else {o.remove();toast('<b>Done.</b> '+v);} } };
+ function run(){ const q=inp.value.trim(); if(!q)return; o.classList.add('thinking'); out.innerHTML='<div class="aithink"><span></span><span></span><span></span></div>';
+  setTimeout(()=>{ o.classList.remove('thinking'); const r=ans(q); if(r.go){o.remove();location.hash=r.go;return;}
+   out.innerHTML='<div class="aians"><div class="aiah">'+r.h+'</div><div class="aiab">'+r.b+'</div><div class="aiacts">'+(r.a||[]).map((x,i)=>'<button type="button" data-act="'+x[1].replace(/"/g,'&quot;')+'" class="'+(i?'btn2':'btn')+'">'+x[0]+'</button>').join('')+'</div></div>';
+   out.querySelectorAll('.aiah,.aiab,.aiacts').forEach((el,i)=>{el.style.animationDelay=(i*90)+'ms';});
+  },620); }
+ o.querySelector('form').onsubmit=e=>{e.preventDefault();run();};
+ inp.focus(); if(prefill){inp.value=prefill;run();}
+}
+window.openAI=open;
+document.addEventListener('keydown',e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();} if(e.key==='Escape')document.querySelectorAll('.aiov').forEach(o=>o.remove()); });
+document.addEventListener('focusin',e=>{ if(e.target.classList&&e.target.classList.contains('sb-search')){e.target.blur();open();} });
+})();
+
 document.addEventListener('keydown',e=>{ if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(o=>o.remove()); });
 let tt; function toast(html){ const t=document.getElementById('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
 function overlay(html,center){ const o=document.createElement('div'); o.className='ovl'+(center?' center':''); o.innerHTML='<div class="sheet">'+html+'</div>'; o.onclick=e=>{ if(e.target===o||e.target.closest('[data-close]'))o.remove(); }; document.body.appendChild(o); return o; }
@@ -1001,7 +1090,11 @@ function loadDetail(card){
 const TOASTS={'Book shop':'<b>Booked.</b> Valley Truck Repair, today 3 PM. Carlos R. notified','Assign':'<b>Assigned.</b> Unit 103 takes Fresno to Phoenix','Assign Unit 103':'<b>Assigned.</b> Unit 103 takes Fresno to Phoenix. Driver notified','Review':'<b>Reminder ready.</b> Opens the draft to Summit Produce','See files':'Opening driver files','Chase':'<b>Asked.</b> Drivers got a POD reminder on their phone','Book it':'<b>Booked.</b> Return load added and sent to the driver','Approve 16 and pay':'<b>Approved.</b> 16 drivers paid Friday by direct deposit','Ask driver':'<b>Sent.</b> Driver asked on the app','Send invoices':'<b>Sent.</b> 4 invoices out to brokers','Find return loads':'Searching load boards for trucks up north','Arrived':'<b>Checked in.</b> Receiver and dispatch notified','Report a problem with a photo':'Camera opens on the phone'};
 function enhance(app,name){
  app.querySelectorAll('a').forEach(a=>{ const tx=a.textContent.trim(); if(tx==='New load'){ a.onclick=e=>{e.preventDefault();newLoad();}; } });
- const kick=app.querySelector('main .mut'); if(kick&&!kick.querySelector('.live'))kick.insertAdjacentHTML('beforeend','<span class="live"><i></i>Live</span>');
+ const hd=app.querySelector('main > div:first-child'); const kick=hd&&hd.querySelector('.mut'), h1=hd&&hd.querySelector('h1');
+ if(kick&&h1&&name!=='Main'){ const sub=h1.textContent; h1.textContent=TITLES[name]||kick.textContent; kick.remove(); h1.insertAdjacentHTML('afterend','<div class="sub">'+sub+'</div>'); }
+ if(h1&&(name==='Main'||name==='Fleet')) h1.parentElement.querySelector('.mut,.sub')?.insertAdjacentHTML('beforeend','<span class="live"><i></i>Live</span>');
+ if(name==='Main'&&hd){ hd.insertAdjacentHTML('afterend','<button type="button" class="aibar" onclick="openAI()"><span class="orb"><i></i></span><span class="aiph">Ask or tell JMF anything</span><span class="aiex">“Book Fresno to Phoenix on 103”</span><kbd>Ctrl K</kbd></button>'); }
+ if(name==='Maintenance'){ const m=app.querySelector('main'); m.insertAdjacentHTML('beforeend','<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h2 class="h2">Service schedule</h2><span class="mut">Same intervals you set in your own app. Reminders go to the shop lead</span></div><div class="th" style="padding-top:6px"><span style="flex:1">Item</span><span style="width:130px">Every</span><span style="width:120px">Next due</span><span style="width:110px;text-align:right;margin-left:auto">Status</span></div>'+[['Oil, filters and grease','25,000 mi','Unit 105, 1,100 mi','a','Soon'],['Air dryer cartridge','12 months','Unit 108, Jan 9','a','Soon'],['Brake inspection and adjustment','Every PM','Unit 104, today','r','Overdue'],['DPF cleaning','250,000 mi','Unit 101, Mar','g','On track'],['Coolant test','12 months','Unit 110, Feb 2','g','On track'],['Annual DOT inspection','12 months','Unit 111, Jan 4','g','Booked']].map(r=>'<div class="row"><span style="flex:1;font-weight:500">'+r[0]+'</span><span style="width:130px" class="mut">'+r[1]+'</span><span style="width:120px">'+r[2]+'</span><span class="pill '+r[3]+'" style="width:110px;justify-content:flex-end;margin-left:auto">'+r[4]+'</span></div>').join('')+'</section>'); }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) app.querySelectorAll('.kv').forEach(el=>{ const t=el.childNodes[0]; if(!t||t.nodeType!==3)return; const m=t.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/); if(!m||/[A-Za-z]/.test(m[1]))return; const target=parseFloat(m[2].replace(/,/g,'')); if(!isFinite(target)||target===0)return; const dec=(m[2].split('.')[1]||'').length, comma=m[2].includes(','); const t0=performance.now(), D=650; const fmt=v=>{ let s=v.toFixed(dec); if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}); return m[1]+s+m[3]; }; const step=now=>{ const p=Math.min(1,(now-t0)/D), e=1-Math.pow(1-p,3); t.nodeValue=fmt(target*e); if(p<1)requestAnimationFrame(step); else t.nodeValue=m[0]; }; requestAnimationFrame(step); });
  if(name==='Dispatch') app.querySelectorAll('main .card').forEach(c=>{ if(c.parentElement&&c.parentElement.style.background&&c.querySelector('span')&&/JM-\d+/.test(c.innerText)){ c.classList.add('kcard'); c.onclick=()=>loadDetail(c); } });
 }
