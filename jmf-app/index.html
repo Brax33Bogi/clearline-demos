@@ -143,7 +143,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 <div class="sbwrap" style="flex: 1 1 232px; max-width: 240px; display: flex"><dc-import name="Sidebar" active="home" hint-size="232px,900px"></dc-import></div>
 <main style="flex: 999 1 560px; min-width: 0; padding: 28px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px">
-<div><div class="mut">Monday, December 14</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Good afternoon. 14 of 16 trucks are rolling.</h1></div>
+<div><div class="mut">Monday, December 21</div><h1 style="margin: 4px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Good afternoon. 14 of 16 trucks are rolling.</h1></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><a href="#/Dispatch" class="btn2">Open dispatch</a><a href="#/Dispatch" class="btn">New load</a></div>
 </div>
 <div class="kpis">
@@ -470,7 +470,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div class="card"><div class="kl">{{k.l}}</div><div class="kv">{{k.v}}</div><div class="mut" style="margin-top: 4px">{{k.d}}</div></div></sc-for>
 </div>
 <section class="card">
-<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px"><h2 class="h2">Week of Dec 7 to Dec 13</h2><span class="mut">Built from delivered loads, fuel cards and advances. Nothing typed by hand</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px"><h2 class="h2">Week of Dec 14 to Dec 20</h2><span class="mut">Built from delivered loads, fuel cards and advances. Nothing typed by hand</span></div>
 <div class="th"><span style="flex: 1">Driver</span><span style="width: 60px">Loads</span><span style="width: 80px">Miles</span><span style="width: 110px">Pay type</span><span style="width: 90px">Gross</span><span style="width: 150px">Taken out</span><span style="width: 90px">Net pay</span><span style="width: 96px"></span></div>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
 <div class="row"><span style="flex: 1; font-weight: 500">{{r.n}}</span><span style="width: 60px">{{r.loads}}</span><span style="width: 80px">{{r.mi}}</span><span style="width: 110px">{{r.type}}</span><span style="width: 90px">{{r.gross}}</span><span style="width: 150px" class="mut">{{r.ded}}</span><span style="width: 90px; font-weight: 700">{{r.net}}</span><span style="width: 96px"><span class="pill {{r.c}}">{{r.s}}</span></span></div>
@@ -515,7 +515,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 <section class="card">
 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Profit by truck</h2><span class="mut">November. Fuel, driver, insurance, repairs and truck payment all counted</span></div>
 <div class="th"><span style="width: 60px">Unit</span><span style="width: 100px">Revenue</span><span style="width: 90px">Fuel</span><span style="width: 90px">Driver</span><span style="width: 100px">Truck and insurance</span><span style="width: 90px">Repairs</span><span style="flex: 1">Profit</span><span style="width: 110px">Per mile</span></div>
-<sc-for list="{{trucks}}" as="t" hint-placeholder-count="11"><div class="row"><span style="width: 60px; font-weight: 700">{{t.u}}</span><span style="width: 100px">{{t.rev}}</span><span style="width: 90px">{{t.fuel}}</span><span style="width: 90px">{{t.drv}}</span><span style="width: 100px">{{t.fix}}</span><span style="width: 90px">{{t.rep}}</span><div style="flex: 1; display: flex; align-items: center; gap: 10px"><div style="flex: 1; max-width: 220px; height: 6px; background: #EEF0F3; border-radius: 3px"><div style="height: 6px; width: {{t.w}}; background: {{t.c}}; border-radius: 3px"></div></div><span style="font-weight: 600; color: {{t.c}}">{{t.p}}</span></div><span style="width: 110px; font-weight: 600">{{t.ppm}}</span></div></sc-for>
+<sc-for list="{{trucks}}" as="t" hint-placeholder-count="16"><div class="row"><span style="width: 60px; font-weight: 700">{{t.u}}</span><span style="width: 100px">{{t.rev}}</span><span style="width: 90px">{{t.fuel}}</span><span style="width: 90px">{{t.drv}}</span><span style="width: 100px">{{t.fix}}</span><span style="width: 90px">{{t.rep}}</span><div style="flex: 1; display: flex; align-items: center; gap: 10px"><div style="flex: 1; max-width: 220px; height: 6px; background: #EEF0F3; border-radius: 3px"><div style="height: 6px; width: {{t.w}}; background: {{t.c}}; border-radius: 3px"></div></div><span style="font-weight: 600; color: {{t.c}}">{{t.p}}</span></div><span style="width: 110px; font-weight: 600">{{t.ppm}}</span></div></sc-for>
 </section>
 </main>
 </div>
@@ -567,7 +567,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 </template><template id="t-Driver">
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column">
 <div style="flex: 1; padding: 24px 18px 12px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Unit 102</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Today's run</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#0B2545"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#FFFFFF">JMF</text></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Unit 102</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Today's run</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="10" fill="#0B2545"></rect><g transform="translate(19 22) skewX(-9)"><text x="0" y="0" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.2" fill="#FFFFFF">JMF</text></g><path d="M9.5 28.5 H25.5 L29 25" fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <div style="background: #0B2545; color: #fff; border-radius: 18px; padding: 18px">
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9FB0C8"><span>Load JM-2286</span><span>On time</span></div>
 <div style="font-size: 19px; font-weight: 700; margin-top: 6px">Kingsburg to Los Angeles</div>
@@ -599,7 +599,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 </template><template id="t-DriverPay">
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F5F7; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column">
 <div style="flex: 1; padding: 24px 18px 12px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Dec 7 to Dec 13</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Your pay</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#0B2545"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#FFFFFF">JMF</text></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 13px; color: #5A6475">Luis G. · Dec 14 to Dec 20</div><h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Your pay</h1></div><svg width="34" height="34" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="10" fill="#0B2545"></rect><g transform="translate(19 22) skewX(-9)"><text x="0" y="0" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.2" fill="#FFFFFF">JMF</text></g><path d="M9.5 28.5 H25.5 L29 25" fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <div style="background: #0B2545; color: #fff; border-radius: 18px; padding: 20px">
 <div style="font-size: 12px; color: #9FB0C8">Deposits Friday, Dec 18</div>
 <div style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px">$1,371</div>
@@ -622,7 +622,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 </template><template id="t-Sidebar">
 <nav style="width: 100%; min-width: 220px; min-height: 900px; height: 100%; box-sizing: border-box; background: #0B2545; color: #D6DEEA; padding: 22px 14px; display: flex; flex-direction: column; gap: 2px; font-family: Inter, system-ui, sans-serif">
 <div style="display: flex; align-items: center; gap: 11px; padding: 0 8px 20px">
-<svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="9" fill="#FFFFFF"></rect><path d="M9 27 L29 27" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><path d="M24 27 L29 22" stroke="#F97316" stroke-width="3" stroke-linecap="round"></path><text x="19" y="21" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6" fill="#0B2545">JMF</text></svg>
+<svg width="38" height="38" viewBox="0 0 38 38" role="img" aria-label="JMF logo"><rect width="38" height="38" rx="10" fill="#FFFFFF"></rect><g transform="translate(19 22) skewX(-9)"><text x="0" y="0" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.2" fill="#0B2545">JMF</text></g><path d="M9.5 28.5 H25.5 L29 25" fill="none" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <div><div style="font-weight: 700; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">JM Freightways</div><div style="font-size: 11px; color: #9FB0C8">Kingsburg, California</div></div>
 </div>
 <input class="sb-search" type="search" placeholder="Search" aria-label="Search">
@@ -666,12 +666,12 @@ const VALS={ "Main": function(){ const G='#067647', R='#B42318';
 return {
 kpis:[{l:'Revenue this week',v:'$71,480',d:'Up 8% on last week',dc:G},{l:'Average rate per mile',v:'$2.94',d:'Loaded miles only',dc:'#5A6475'},{l:'On time delivery',v:'96%',d:'1 late in 41 loads',dc:'#5A6475'},{l:'Owed to you',v:'$61,300',d:'2 invoices past 30 days',dc:R}],
 alerts:[
-{tag:'Parked',c:'r',t:'Unit 104 failed pre-trip, brakes',s:'Every parked day costs about $1,100 in lost loads. Shop has an opening at 3 PM.',cta:'Book shop',href:'#/Maintenance'},
+{tag:'Losing loads',c:'r',t:'Cargo insurance is not on your federal record',s:'Brokers check this before they book you. One call to Benchmark Insurance fixes it, then every load board sees it.',cta:'Fix it',href:'#/Safety'},
+{tag:'Safety',c:'r',t:'45% of inspections put a truck out of service',s:'Twice the 22% national rate. Unit 104 failed pre-trip today, brakes. Shop has an opening at 3 PM.',cta:'Book shop',href:'#/Safety'},
 {tag:'Open load',c:'a',t:'Fresno to Phoenix has no truck',s:'$2,450 pays $3.12 a mile. Unit 103 empties in Fresno at 3 PM with hours to spare.',cta:'Assign',href:'#/Dispatch'},
 {tag:'Late pay',c:'a',t:'Summit Produce Brokers is 41 days late',s:'$4,860 across 2 loads. A polite reminder is written and ready to send.',cta:'Review',href:'#/Money'},
-{tag:'Expiring',c:'a',t:'2 driver medical cards expire this month',s:'Carlos R. on Dec 22, Daniel M. on Dec 29. Drivers get a reminder on their phone.',cta:'See files',href:'#/Safety'},
 {tag:'Missing',c:'b',t:'3 delivered loads have no signed POD',s:'These cannot be invoiced until the paperwork is in.',cta:'Chase',href:'#/Documents'}],
-weeks:[['Oct 26',48],['Nov 2',53],['Nov 9',51],['Nov 16',58],['Nov 23',49],['Nov 30',62],['Dec 7',66],['Dec 14',71]].map((w,i,a)=>({l:w[0],v:'$'+w[1]+'k',h:Math.round(w[1]/71*110)+'px',c:i===a.length-1?'#1D4ED8':'#C7D4EA'})),
+weeks:[['Nov 2',48],['Nov 9',53],['Nov 16',51],['Nov 23',58],['Nov 30',49],['Dec 7',62],['Dec 14',66],['Dec 21',71]].map((w,i,a)=>({l:w[0],v:'$'+w[1]+'k',h:Math.round(w[1]/71*110)+'px',c:i===a.length-1?'#1D4ED8':'#C7D4EA'})),
 trucks:[
 {u:'102',d:'Luis G.',l:'Kingsburg to Los Angeles, produce',temp:'34°F of 34°F',eta:'9:05 PM',s:'On time',c:'g'},
 {u:'109',d:'Harpreet S.',l:'Fresno to Seattle, frozen food',temp:'-2°F of 0°F',eta:'Tue 4 PM',s:'On time',c:'g'},
@@ -712,8 +712,8 @@ const U=(u,h,open,next,cpm,s,c)=>({u,h,w:h+'%',hc:hc(h),open,next,cpm,s,c});
 return {
 kpis:[{l:'Trucks out of service at inspection',v:'45%',vc:'#B42318',d:'Goal: under 20% by March'},{l:'Open defects',v:'4',vc:'#0E1726',d:'2 found on today\'s pre-trips'},{l:'Maintenance per mile',v:'$0.17',vc:'#0E1726',d:'Fleet average, 90 days'},{l:'Days parked this month',v:'6',vc:'#B54708',d:'About $6,600 in lost loads'}],
 months:[38,52,41,60,45,50,33,48,55,42,36,28].map((v,i)=>({h:Math.round(v/60*140)+'px',c:i===11?'#1D4ED8':v>22?'#F3B4AE':'#B7E4C7',l:['J','F','M','A','M','J','J','A','S','O','N','D'][i]})),
-shop:[{day:'Mon',date:'14',t:'Unit 104 brakes',s:'Valley Truck Repair, 3 PM. Back on the road Tue morning'},{day:'Wed',date:'16',t:'Unit 108 reefer service',s:'2,000 hour service, 4 hours, done before the Thursday load'},{day:'Fri',date:'18',t:'Unit 110 tires',s:'Steer tires at 5/32. Ordered, $1,140'},{day:'Jan',date:'4',t:'Unit 111 annual inspection',s:'Booked. Paperwork goes to Documents when done'}],
-units:[U('101',92,'None','PM in 4,200 mi','$0.12','Good','g'),U('102',88,'None','PM in 2,900 mi','$0.14','Good','g'),U('103',81,'Marker light out, fixed by driver','PM in 6,100 mi','$0.15','Good','g'),U('104',41,'Brakes out of adjustment, air leak','In shop today','$0.29','Parked','r'),U('105',77,'Mud flap','PM in 1,100 mi','$0.16','Watch','a'),U('106',90,'None','PM in 5,500 mi','$0.11','Good','g'),U('107',63,'Reefer running warm','Reefer check tonight','$0.22','Watch','a'),U('108',70,'Reefer at 1,960 hours','Wed Dec 16','$0.19','Due','a'),U('109',86,'None','PM in 3,300 mi','$0.13','Good','g'),U('110',66,'Steer tires 5/32','Fri Dec 18','$0.21','Due','a'),U('111',84,'None','Annual Jan 4','$0.14','Good','g'),U('112',95,'None, new this year','PM in 7,800 mi','$0.08','Good','g'),U('113',93,'None, new this year','PM in 6,900 mi','$0.09','Good','g'),U('114',79,'Reefer door seal worn','Seal Thu','$0.12','Watch','a'),U('115',94,'None, new this year','PM in 8,200 mi','$0.08','Good','g'),U('116',91,'None, new this year','PM in 5,400 mi','$0.10','Good','g')]
+shop:[{day:'Mon',date:'21',t:'Unit 104 brakes',s:'Valley Truck Repair, 3 PM. Back on the road Tue morning'},{day:'Wed',date:'23',t:'Unit 108 reefer service',s:'2,000 hour service, 4 hours, done before the Thursday load'},{day:'Tue',date:'22',t:'Unit 110 tires',s:'Steer tires at 5/32. Ordered, $1,140'},{day:'Jan',date:'4',t:'Unit 111 annual inspection',s:'Booked. Paperwork goes to Documents when done'}],
+units:[U('101',92,'None','PM in 4,200 mi','$0.12','Good','g'),U('102',88,'None','PM in 2,900 mi','$0.14','Good','g'),U('103',81,'Marker light out, fixed by driver','PM in 6,100 mi','$0.15','Good','g'),U('104',41,'Brakes out of adjustment, air leak','In shop today','$0.29','Parked','r'),U('105',77,'Mud flap','PM in 1,100 mi','$0.16','Watch','a'),U('106',90,'None','PM in 5,500 mi','$0.11','Good','g'),U('107',63,'Reefer running warm','Reefer check tonight','$0.22','Watch','a'),U('108',70,'Reefer at 1,960 hours','Wed Dec 23','$0.19','Due','a'),U('109',86,'None','PM in 3,300 mi','$0.13','Good','g'),U('110',66,'Steer tires 5/32','Tue Dec 22','$0.21','Due','a'),U('111',84,'None','Annual Jan 4','$0.14','Good','g'),U('112',95,'None, new this year','PM in 7,800 mi','$0.08','Good','g'),U('113',93,'None, new this year','PM in 6,900 mi','$0.09','Good','g'),U('114',79,'Reefer door seal worn','Seal Thu','$0.12','Watch','a'),U('115',94,'None, new this year','PM in 8,200 mi','$0.08','Good','g'),U('116',91,'None, new this year','PM in 5,400 mi','$0.10','Good','g')]
 }; },"Safety": function(){ const B=(n,v,fix)=>({n,v:String(v),w:v+'%',c:v>=65?'#B42318':v>=50?'#B54708':'#067647',fix});
 const D=(n,cdl,med,drug,mvr,s,c,warn)=>({n,i:n.split(' ').map(x=>x[0]).join(''),cdl,med,drug,mvr,s,c,mc:warn?'#B42318':'#0E1726',mw:warn?'600':'400'});
 return {
@@ -734,7 +734,7 @@ docs:[{k:'POD',t:'Signed POD, load JM-2281',s:'Valley Grape Co, Seattle. Invoice
 {k:'SHOP',t:'Valley Truck Repair invoice',s:'Unit 104 brakes estimate, $1,860. Needs your OK',time:'8:50 AM',st:'Review',c:'a'},
 {k:'DVIR',t:'Pre-trip reports, 9 trucks',s:'2 problems found, sent to Maintenance',time:'6:20 AM',st:'Filed',c:'g'}],
 missing:[{t:'POD for JM-2279',s:'Selma to Las Vegas, delivered Sat. $1,420 waiting to bill'},{t:'POD for JM-2283',s:'Mike T., delivered Sun'},{t:'Medical card, Carlos R.',s:'Expires Dec 22'}],
-folders:[{n:'Loads',c:'1,284 files'},{n:'Drivers',c:'13 files'},{n:'Trucks',c:'11 files'},{n:'Insurance',c:'6 files'},{n:'Permits',c:'9 files'},{n:'Shop',c:'412 files'}]
+folders:[{n:'Loads',c:'1,284 files'},{n:'Drivers',c:'13 files'},{n:'Trucks',c:'16 files'},{n:'Insurance',c:'6 files'},{n:'Permits',c:'9 files'},{n:'Shop',c:'412 files'}]
 }; },"Settlements": function(){ const R=(n,loads,mi,type,gross,ded,net,s,c)=>({n,loads,mi,type,gross,ded,net,s,c});
 return {
 kpis:[{l:'Driver pay this week',v:'$16,940',d:'18 drivers, paid Friday'},{l:'Driver pay per mile',v:'$0.67',d:'Fleet average'},{l:'Ready to approve',v:'16 of 18',d:'2 waiting on a signed POD'},{l:'Time to run payroll',v:'4 min',d:'Was most of Thursday night'}],
@@ -760,7 +760,7 @@ tools:[{n:'Your ELD',s:'Hours, GPS and engine data'},{n:'Reefer units',s:'Live t
 const base = 'display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 14px; ';
 const mk = (id, label, href, badge, badgeColor) => ({
 label, href, badge: badge || '', badgeColor: badgeColor || '#9FB0C8',
-style: base + (a === id ? 'background: #1D4ED8; color: #FFFFFF; font-weight: 600' : 'color: #D6DEEA')
+style: base + (a === id ? 'background: rgba(255,255,255,0.09); color: #FFFFFF; font-weight: 600; box-shadow: inset 3px 0 0 #F97316' : 'color: #C3CEDD')
 });
 return { groups: [
 { label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC')] },
