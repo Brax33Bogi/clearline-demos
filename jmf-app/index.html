@@ -128,6 +128,13 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
  .phonewrap .backlink{display:none}
 }
 .callout.rx{border-left:4px solid #D92D20;background:#FFFBFA}.callout.ax{border-left:4px solid #F79009;background:#FFFCF5}
+.more{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.more summary{list-style:none;cursor:pointer;font:500 10.5px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#5E7290;padding:8px 10px;display:flex;justify-content:space-between;border-radius:8px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:13px}.more[open] summary::after{content:"\2212"}
+.more summary:hover{color:#C3CEDD}
+.more a{display:flex}
+.sb-role a{font-size:11px!important}
 #drawer{position:fixed;inset:0;z-index:50;display:none;background:rgba(11,23,38,.5)}
 #drawer.open{display:block}
 #drawer .panel{width:280px;max-width:85vw;height:100%;overflow-y:auto;animation:slide .2s ease-out}
@@ -809,12 +816,10 @@ label, href, badge: badge || '', badgeColor: badgeColor || '#9FB0C8',
 style: base + (a === id ? 'background: rgba(255,255,255,0.09); color: #FFFFFF; font-weight: 600; box-shadow: inset 3px 0 0 #F97316' : 'color: #C3CEDD')
 });
 return { groups: [
-{ label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC'), mk('loc','Locations','#/Locations')] },
-{ label: 'MONEY', items: [mk('inv','Invoices','#/Invoices','2 late','#FCA5A5'), mk('brk','Brokers and customers','#/Brokers'), mk('pay','Driver pay','#/Settlements'), mk('oo','Owner operators','#/OwnerOps'), mk('exp','Expenses','#/Expenses','1','#FDBA74'), mk('money','Accounting','#/Money')] },
-{ label: 'KEEP ROLLING', items: [mk('maint','Maintenance','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety and compliance','#/Safety','3','#FDBA74'), mk('inc','Incidents and claims','#/Incidents','1 open','#FCA5A5'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents')] },
-{ label: 'COMPANY', items: [mk('team','Team and access','#/Team'), mk('growth','Your next three years','#/Growth')] }
+{ label: '', items: [mk('home','Today','#/Main'), mk('dispatch','Loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Trucks','#/Fleet','14 rolling'), mk('inv','Invoices','#/Invoices','2 late','#FCA5A5'), mk('pay','Driver pay','#/Settlements'), mk('maint','Repairs','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety','#/Safety','3','#FDBA74')] },
+{ label: 'MORE', items: [mk('lanes','Lanes','#/Lanes','3 found','#86EFAC'), mk('brk','Customers','#/Brokers'), mk('exp','Expenses','#/Expenses'), mk('money','Accounting','#/Money'), mk('oo','Owner operators','#/OwnerOps'), mk('inc','Incidents and claims','#/Incidents','1 open','#FCA5A5'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents'), mk('loc','Locations','#/Locations'), mk('team','Team and access','#/Team'), mk('growth','Growth plan','#/Growth')] }
 ] }; } };
-const TITLES={"Main": "Command center", "Dispatch": "Dispatch and loads", "Fleet": "Live fleet", "Lanes": "Lanes and backhauls", "Maintenance": "Maintenance", "Safety": "Safety and compliance", "ColdChain": "Cold chain", "Documents": "Documents", "Settlements": "Driver pay", "Money": "Accounting", "Growth": "Your next three years", "Driver": "Driver app", "DriverPay": "Driver pay stub"};
+const TITLES={"Main": "Today", "Dispatch": "Loads", "Fleet": "Trucks", "Lanes": "Lanes and backhauls", "Maintenance": "Maintenance", "Safety": "Safety and compliance", "ColdChain": "Cold chain", "Documents": "Documents", "Settlements": "Driver pay", "Money": "Accounting", "Growth": "Your next three years", "Driver": "Driver app", "DriverPay": "Driver pay stub"};
 function look(scope,path){ if(path==='true')return true; if(path==='false')return false; if(/^-?\d+(\.\d+)?$/.test(path))return +path; return path.split('.').reduce((o,k)=>o==null?undefined:o[k],scope); }
 const HOLE=/\{\{\s*([\w.$-]+)\s*\}\}/g;
 function interp(str,scope){ return str.replace(HOLE,(m,p)=>{const v=look(scope,p);return v==null?'':String(v);}); }
@@ -857,8 +862,9 @@ function setRole(r){ window.__role=r; try{ r?sessionStorage.setItem('jmf-role',r
 function allowed(role,name){ const R=ROLES[role]; return !R||!R.allow||R.allow.includes(name); }
 function decorateSidebar(root,role){
  const R=ROLES[role]||ROLES.owner;
- root.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const n=a.getAttribute('href').slice(2); if(!allowed(role,n)){a.remove();return;} const s=a.querySelector('span'); const SHORT={Dispatch:'Dispatch',Lanes:'Lanes',Safety:'Safety',Growth:'Growth plan',Driver:'Driver app',Brokers:'Customers',Incidents:'Incidents and claims',Team:'Team and access'}; if(s&&SHORT[n])s.textContent=SHORT[n]; const bd=a.querySelector('span:last-child'); if(bd&&bd!==s&&bd.textContent.trim()){ const num=bd.textContent.trim().split(' ')[0]; bd.textContent=num; bd.style.cssText+=';background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px;min-width:8px;text-align:center'; } if(s&&NAVIC[n])s.insertAdjacentHTML('afterbegin','<span style="display:inline-flex;vertical-align:-3px;margin-right:10px;opacity:.85">'+svg(NAVIC[n])+'</span>'); });
+ root.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const n=a.getAttribute('href').slice(2); if(!allowed(role,n)){a.remove();return;} const s=a.querySelector('span'); const SHORT={Driver:'Driver app'}; if(s&&SHORT[n])s.textContent=SHORT[n]; const bd=a.querySelector('span:last-child'); if(bd&&bd!==s&&bd.textContent.trim()){ const num=bd.textContent.trim().split(' ')[0]; bd.textContent=num; bd.style.cssText+=';background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px;min-width:8px;text-align:center'; } if(s&&NAVIC[n])s.insertAdjacentHTML('afterbegin','<span style="display:inline-flex;vertical-align:-3px;margin-right:10px;opacity:.85">'+svg(NAVIC[n])+'</span>'); });
  root.querySelectorAll('nav > div').forEach(d=>{ if(/^[A-Z ]+$/.test(d.textContent.trim())){ let n=d.nextElementSibling, has=false; while(n&&n.tagName==='A'){has=true;n=n.nextElementSibling;} if(!has)d.remove(); } });
+ root.querySelectorAll('nav > div').forEach(d=>{ if(d.textContent.trim()==='MORE'){ const det=document.createElement('details'); det.className='more'; const sm=document.createElement('summary'); sm.textContent='More'; det.appendChild(sm); let n=d.nextElementSibling; while(n&&n.tagName==='A'){ const nx=n.nextElementSibling; if(n.style.boxShadow)det.open=true; det.appendChild(n); n=nx; } d.replaceWith(det); } else if(d.textContent.trim()===''&&!d.children.length&&d.style.letterSpacing){ d.remove(); } });
  const nm=root.querySelector('.sb-name'), rl=root.querySelector('.sb-role'), av=root.querySelector('.sb-av');
  if(nm)nm.textContent=R.label; if(av)av.textContent=R.av;
  if(rl)rl.innerHTML='Sample data · <a href="#/logout" style="color:#FDBA74;text-decoration:none">Sign out</a>';
