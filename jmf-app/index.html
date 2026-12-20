@@ -13,7 +13,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
 
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F5F7;color:#0E1726}
@@ -127,10 +127,56 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
  .phonewrap .shell > div{width:100%!important;height:auto!important;min-height:100vh}
  .phonewrap .backlink{display:none}
 }
+.callout.rx{border-left:4px solid #D92D20;background:#FFFBFA}.callout.ax{border-left:4px solid #F79009;background:#FFFCF5}
 #drawer{position:fixed;inset:0;z-index:50;display:none;background:rgba(11,23,38,.5)}
 #drawer.open{display:block}
 #drawer .panel{width:280px;max-width:85vw;height:100%;overflow-y:auto;animation:slide .2s ease-out}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+
+/* ===== Design layer: Dec 21 ===== */
+:root{--ink:#0B1220;--ink2:#46505F;--ink3:#7A8494;--line:rgba(11,18,32,.07);--bg:#F6F5F2;--navy:#0A1A30;--orange:#F26B1D}
+html,body{background:var(--bg)!important}
+body,#app,#app *:not(svg):not(svg *){font-family:Geist,Inter,system-ui,sans-serif!important}
+#app div[style*="background: #F4F5F7"],#app .drv{background:var(--bg)!important}
+body{color:var(--ink);letter-spacing:-0.005em}
+.kv,.kv *, .row span[style*="font-weight: 700"], .row span[style*="font-weight:600"], .num{font-family:"Geist Mono",ui-monospace,monospace!important;letter-spacing:-0.03em}
+main{max-width:1320px;padding:36px 44px!important;gap:22px!important}
+main h1{font-size:28px!important;font-weight:600!important;letter-spacing:-0.035em!important;line-height:1.15}
+main > div:first-child .mut:first-child{font:500 11px "Geist Mono",monospace!important;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.mut{color:var(--ink3)}
+.card{border:0!important;border-radius:14px!important;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,18,32,.04)!important;padding:20px 22px!important}
+main .card{box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(11,18,32,.04)!important}
+.kpis .card:hover,.kcard:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(11,18,32,.1),0 10px 28px -12px rgba(11,18,32,.18)!important}
+.h2{font-size:15px;font-weight:600;letter-spacing:-0.015em}
+.kl{font-size:12px;color:var(--ink3);font-weight:500}
+.kv{font-size:30px;font-weight:500;margin-top:10px}
+.row{border-top:1px solid var(--line);padding:13px 0}
+.th{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+/* status: quiet dot + word instead of colored blobs */
+.pill{background:none!important;padding:0!important;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:7px;color:var(--ink2)!important}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#B8BFCA}
+.pill.g::before{background:#16A34A}.pill.a::before{background:#F59E0B}.pill.r::before{background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.15)}.pill.b::before{background:#3B6FE0}.pill.n::before{background:#B8BFCA}
+.pill.r{color:#B4232A!important}
+.btn{background:var(--ink);border-radius:9px;font-weight:500;padding:10px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(11,18,32,.2)}
+.btn:hover{background:#1C2738}
+.btn2{border:0;border-radius:9px;box-shadow:0 0 0 1px rgba(11,18,32,.12);font-weight:500;padding:10px 16px}
+.btn2:hover{background:#fff;box-shadow:0 0 0 1px rgba(11,18,32,.24)}
+.live{background:none;padding:0;color:#15803D;font:500 11px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+/* sidebar */
+.sbwrap nav,#drawer nav{background:var(--navy)!important;background-image:radial-gradient(120% 50% at 0% 0%,rgba(242,107,29,.10),transparent 60%)!important}
+.sbwrap nav > div[style*="letter-spacing: 0.04em"],#drawer nav > div[style*="letter-spacing: 0.04em"]{font:500 10.5px "Geist Mono",monospace!important;letter-spacing:.1em!important;color:#5E7290!important}
+.sbwrap nav a,#drawer nav a{font-size:13.5px!important;padding:7px 10px!important}
+.sb-search{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+/* charts: brand colors */
+#app div[style*="background: #1D4ED8"]{background:var(--orange)!important}
+#app div[style*="background: #C7D4EA"]{background:#D9DDE4!important}
+.callout{box-shadow:0 0 0 1px var(--line)!important}
+.callout.rx{border-left:0!important;background:#fff!important;box-shadow:inset 3px 0 0 #E5484D,0 0 0 1px var(--line)!important}
+.callout.ax{border-left:0!important;background:#fff!important;box-shadow:inset 3px 0 0 #F59E0B,0 0 0 1px var(--line)!important}
+#login .lp{background:var(--navy);background-image:radial-gradient(90% 60% at 0% 100%,rgba(242,107,29,.16),transparent 60%)}
+#login .lp .big{font-weight:600!important;letter-spacing:-0.04em!important}
+#mtop{background:var(--navy)}
+@media (max-width:860px){.row > .pill[style*="104px"]{width:100%!important;order:-1} main{padding:20px 16px 44px!important} main h1{font-size:23px!important}}
 </style>
 </head>
 <body>
@@ -155,7 +201,7 @@ main .card{box-shadow:0 1px 2px rgba(16,24,40,.04)}
 <section class="card" style="flex: 3 1 520px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 class="h2">Needs you today</h2><span class="mut">Sorted by money at risk</span></div>
 <sc-for list="{{alerts}}" as="x" hint-placeholder-count="5">
-<div class="row"><span class="pill {{x.c}}" style="width: 70px; text-align: center">{{x.tag}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.t}}</div><div class="mut" style="margin-top: 2px">{{x.s}}</div></div><a href="{{x.href}}" class="btn2" style="padding: 7px 12px; font-size: 12px">{{x.cta}}</a></div>
+<div class="row"><span class="pill {{x.c}}" style="width: 104px; flex: none">{{x.tag}}</span><div style="flex: 1; min-width: 0"><div style="font-weight: 500">{{x.t}}</div><div class="mut" style="margin-top: 2px">{{x.s}}</div></div><a href="{{x.href}}" class="btn2" style="padding: 7px 12px; font-size: 12px">{{x.cta}}</a></div>
 </sc-for>
 </section>
 <section class="card" style="flex: 2 1 340px">
@@ -666,7 +712,7 @@ const VALS={ "Main": function(){ const G='#067647', R='#B42318';
 return {
 kpis:[{l:'Revenue this week',v:'$71,480',d:'Up 8% on last week',dc:G},{l:'Average rate per mile',v:'$2.94',d:'Loaded miles only',dc:'#5A6475'},{l:'On time delivery',v:'96%',d:'1 late in 41 loads',dc:'#5A6475'},{l:'Owed to you',v:'$61,300',d:'2 invoices past 30 days',dc:R}],
 alerts:[
-{tag:'Losing loads',c:'r',t:'Cargo insurance is not on your federal record',s:'Brokers check this before they book you. One call to Benchmark Insurance fixes it, then every load board sees it.',cta:'Fix it',href:'#/Safety'},
+{tag:'Losing loads',c:'r',t:'Cargo insurance is not on your federal record',s:'Brokers check this before they book you. One call to Benchmark Insurance fixes it, then every load board sees it.',cta:'Fix it',href:'#/Team'},
 {tag:'Safety',c:'r',t:'45% of inspections put a truck out of service',s:'Twice the 22% national rate. Unit 104 failed pre-trip today, brakes. Shop has an opening at 3 PM.',cta:'Book shop',href:'#/Safety'},
 {tag:'Open load',c:'a',t:'Fresno to Phoenix has no truck',s:'$2,450 pays $3.12 a mile. Unit 103 empties in Fresno at 3 PM with hours to spare.',cta:'Assign',href:'#/Dispatch'},
 {tag:'Late pay',c:'a',t:'Summit Produce Brokers is 41 days late',s:'$4,860 across 2 loads. A polite reminder is written and ready to send.',cta:'Review',href:'#/Money'},
@@ -763,10 +809,10 @@ label, href, badge: badge || '', badgeColor: badgeColor || '#9FB0C8',
 style: base + (a === id ? 'background: rgba(255,255,255,0.09); color: #FFFFFF; font-weight: 600; box-shadow: inset 3px 0 0 #F97316' : 'color: #C3CEDD')
 });
 return { groups: [
-{ label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC')] },
-{ label: 'KEEP ROLLING', items: [mk('maint','Maintenance','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety and compliance','#/Safety','3','#FDBA74'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents')] },
-{ label: 'MONEY', items: [mk('pay','Driver pay','#/Settlements'), mk('money','Accounting','#/Money')] },
-{ label: 'GROW', items: [mk('growth','Your next three years','#/Growth')] }
+{ label: 'OPERATE', items: [mk('home','Command center','#/Main'), mk('dispatch','Dispatch and loads','#/Dispatch','1 open','#FDBA74'), mk('fleet','Live fleet','#/Fleet','14 rolling'), mk('lanes','Lanes and backhauls','#/Lanes','3 found','#86EFAC'), mk('loc','Locations','#/Locations')] },
+{ label: 'MONEY', items: [mk('inv','Invoices','#/Invoices','2 late','#FCA5A5'), mk('brk','Brokers and customers','#/Brokers'), mk('pay','Driver pay','#/Settlements'), mk('oo','Owner operators','#/OwnerOps'), mk('exp','Expenses','#/Expenses','1','#FDBA74'), mk('money','Accounting','#/Money')] },
+{ label: 'KEEP ROLLING', items: [mk('maint','Maintenance','#/Maintenance','3 due','#FDBA74'), mk('safety','Safety and compliance','#/Safety','3','#FDBA74'), mk('inc','Incidents and claims','#/Incidents','1 open','#FCA5A5'), mk('cold','Cold chain','#/ColdChain'), mk('docs','Documents','#/Documents')] },
+{ label: 'COMPANY', items: [mk('team','Team and access','#/Team'), mk('growth','Your next three years','#/Growth')] }
 ] }; } };
 const TITLES={"Main": "Command center", "Dispatch": "Dispatch and loads", "Fleet": "Live fleet", "Lanes": "Lanes and backhauls", "Maintenance": "Maintenance", "Safety": "Safety and compliance", "ColdChain": "Cold chain", "Documents": "Documents", "Settlements": "Driver pay", "Money": "Accounting", "Growth": "Your next three years", "Driver": "Driver app", "DriverPay": "Driver pay stub"};
 function look(scope,path){ if(path==='true')return true; if(path==='false')return false; if(/^-?\d+(\.\d+)?$/.test(path))return +path; return path.split('.').reduce((o,k)=>o==null?undefined:o[k],scope); }
@@ -811,7 +857,7 @@ function setRole(r){ window.__role=r; try{ r?sessionStorage.setItem('jmf-role',r
 function allowed(role,name){ const R=ROLES[role]; return !R||!R.allow||R.allow.includes(name); }
 function decorateSidebar(root,role){
  const R=ROLES[role]||ROLES.owner;
- root.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const n=a.getAttribute('href').slice(2); if(!allowed(role,n)){a.remove();return;} const s=a.querySelector('span'); const SHORT={Dispatch:'Dispatch',Lanes:'Lanes',Safety:'Safety',Growth:'Growth plan',Driver:'Driver app'}; if(s&&SHORT[n])s.textContent=SHORT[n]; const bd=a.querySelector('span:last-child'); if(bd&&bd!==s&&bd.textContent.trim()){ const num=bd.textContent.trim().split(' ')[0]; bd.textContent=num; bd.style.cssText+=';background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px;min-width:8px;text-align:center'; } if(s&&NAVIC[n])s.insertAdjacentHTML('afterbegin','<span style="display:inline-flex;vertical-align:-3px;margin-right:10px;opacity:.85">'+svg(NAVIC[n])+'</span>'); });
+ root.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const n=a.getAttribute('href').slice(2); if(!allowed(role,n)){a.remove();return;} const s=a.querySelector('span'); const SHORT={Dispatch:'Dispatch',Lanes:'Lanes',Safety:'Safety',Growth:'Growth plan',Driver:'Driver app',Brokers:'Customers',Incidents:'Incidents and claims',Team:'Team and access'}; if(s&&SHORT[n])s.textContent=SHORT[n]; const bd=a.querySelector('span:last-child'); if(bd&&bd!==s&&bd.textContent.trim()){ const num=bd.textContent.trim().split(' ')[0]; bd.textContent=num; bd.style.cssText+=';background:rgba(255,255,255,.12);padding:1px 7px;border-radius:999px;min-width:8px;text-align:center'; } if(s&&NAVIC[n])s.insertAdjacentHTML('afterbegin','<span style="display:inline-flex;vertical-align:-3px;margin-right:10px;opacity:.85">'+svg(NAVIC[n])+'</span>'); });
  root.querySelectorAll('nav > div').forEach(d=>{ if(/^[A-Z ]+$/.test(d.textContent.trim())){ let n=d.nextElementSibling, has=false; while(n&&n.tagName==='A'){has=true;n=n.nextElementSibling;} if(!has)d.remove(); } });
  const nm=root.querySelector('.sb-name'), rl=root.querySelector('.sb-role'), av=root.querySelector('.sb-av');
  if(nm)nm.textContent=R.label; if(av)av.textContent=R.av;
@@ -860,6 +906,80 @@ function route(){
  enhance(app,name);
  window.scrollTo(0,0);
 }
+/* ===== Pages mirrored from JMF's own Fleet desk, rebuilt ===== */
+(function(){
+const C=(v,w,o)=>Object.assign({v:String(v),w:w},o||{});
+const P=(v,c)=>({v:v,pill:c});
+function cellify(cols,rows){ return rows.map(r=>({cells:r.map((v,i)=>{const col=cols[i]; if(v&&v.pill) return {v:v.v,cls:'pill '+v.pill,st:'flex:none;justify-content:flex-end;'+(col.w?'width:'+col.w+';':'')+'margin-left:auto'}; const st=(col.w?('width:'+col.w+';flex:none;'):'flex:1;min-width:0;')+(col.b?'font-weight:600;':'')+(col.m?'color:#5A6475;font-size:13px;':''); return {v:String(v),cls:'',st:st};})})); }
+function th(cols){ return cols.map(c=>({v:c.n,st:(c.w?('width:'+c.w+';flex:none;'):'flex:1;')+(c.r?'margin-left:auto;text-align:right;':'')})); }
+const GEN={
+Invoices:{active:'inv',title:'Invoices',eye:'Invoices',h1:'Billed the minute the POD lands',btn2:['Send reminders'],btn:'New invoice',
+ call:{c:'a',t:'Summit Produce Brokers is 41 days late on $4,860',s:'A polite reminder is written. One tap sends it, or one tap sends it to factoring for cash tomorrow.',cta:'Send reminder'},
+ kpis:[{l:'Owed to you',v:'$61,300',d:'Average broker pays in 33 days'},{l:'Past 30 days',v:'$9,240',d:'2 invoices',dc:'#B42318'},{l:'Ready to send',v:'4',d:'POD in, invoice built'},{l:'Detention billed, Dec',v:'$1,385',d:'Added by itself after 3 free hours'}],
+ tt:'Open invoices',ts:'Invoice numbers start with JMF-',
+ cols:[{n:'Invoice',w:'96px',b:1},{n:'Customer'},{n:'Load',w:'84px',m:1},{n:'Amount',w:'90px',b:1},{n:'Due',w:'90px',m:1},{n:'Status',w:'104px',r:1}],
+ rows:[['JMF-1051','Valley Grape Co','JM-2281','$3,450','Jan 20',P('Ready to send','b')],['JMF-1050','Golden State Farms','JM-2276','$1,290','Jan 18',P('Sent','n')],['JMF-1048','Sun Valley Packing','JM-2270','$3,600','Jan 9',P('Paid in 3 days','g')],['JMF-1046','Desert Fresh','JM-2268','$2,140','Jan 6',P('Sent','n')],['JMF-1039','Summit Produce Brokers','JM-2251','$2,610','Nov 9',P('41 days late','r')],['JMF-1037','Summit Produce Brokers','JM-2248','$2,250','Nov 7',P('41 days late','r')],['JMF-1044','Pacific Cold Chain','JM-2263','$2,380','Jan 2',P('Factored','g')]],
+ st:'Added to every invoice for you',side:[{t:'Detention',s:'After 3 free hours, billed by the hour up to hour 8. Times come from the driver app, so brokers cannot argue.'},{t:'Layover',s:'Over 8 hours waiting becomes a layover charge, added on its own.'},{t:'Lumper and accessorials',s:'Receipt photo from the driver lands on the right invoice.'},{t:'Factoring',s:'Send any invoice for next day cash in one tap.'}]},
+Brokers:{active:'brk',title:'Brokers and customers',eye:'Brokers and customers',h1:'Know who pays well and who pays late',btn2:['Check a new broker'],btn:'Add customer',
+ kpis:[{l:'Active customers',v:'14',d:'Last 90 days'},{l:'Biggest customer',v:'22%',d:'Sun Valley Packing, healthy'},{l:'Average days to pay',v:'33',d:'Goal under 25'},{l:'Below market loads',v:'9',d:'7 from one broker',dc:'#B54708'}],
+ tt:'Every customer, ranked',ts:'90 days',
+ cols:[{n:'Customer'},{n:'Type',w:'84px',m:1},{n:'Loads',w:'56px'},{n:'Rate a mile',w:'92px',b:1},{n:'Pays in',w:'72px'},{n:'Grade',w:'104px',r:1}],
+ rows:[['Sun Valley Packing','Shipper','38','$3.27','3 days',P('Best','g')],['Valley Grape Co','Shipper','24','$3.18','12 days',P('Great','g')],['Golden State Farms','Shipper','29','$3.38','18 days',P('Great','g')],['Desert Fresh','Broker','21','$3.02','27 days',P('Good','n')],['Pacific Cold Chain','Broker','17','$3.04','30 days',P('Good','n')],['Summit Produce Brokers','Broker','12','$2.61','52 days',P('Slow, low rate','r')]],
+ st:'Before you book a new broker',side:[{t:'Authority and MC checked',s:'Pulled from the federal record the second you type the name.'},{t:'Credit and days to pay',s:'From what every carrier on your board reports.'},{t:'Your history with them',s:'Loads, rates, late pays and claims in one line.'}]},
+OwnerOps:{active:'oo',title:'Owner operators',eye:'Owner operators',h1:'Leased on trucks, settled right every week',btn2:['Lease paperwork'],btn:'Add owner operator',
+ kpis:[{l:'Leased on',v:'3',d:'Units 114, 115, 116'},{l:'Paid this week',v:'$11,860',d:'After fuel, escrow and insurance'},{l:'Escrow held',v:'$6,500',d:'All three at target'},{l:'Expiring soon',v:'1',d:'Insurance, Jan 12',dc:'#B54708'}],
+ tt:'Owner operators',ts:'Settlement goes out with driver pay',
+ cols:[{n:'Owner operator'},{n:'Unit',w:'56px',b:1},{n:'Split',w:'64px'},{n:'This week',w:'96px',b:1},{n:'Insurance',w:'96px',m:1},{n:'Status',w:'96px',r:1}],
+ rows:[['Gurpreet Sandhu','114','88%','$4,120','Jun 2027',P('Good','g')],['Marco Ruiz','115','88%','$3,910','Jan 12',P('Renew','a')],['Sam Patel','116','85%','$3,830','Sep 2027',P('Good','g')]],
+ st:'Taken out for you',side:[{t:'Fuel card charges',s:'Every gallon by truck, pulled off the settlement.'},{t:'Escrow',s:'Builds to the agreed amount, then stops.'},{t:'Lease, W-9 and insurance',s:'On file, with a reminder 30 days before anything runs out.'}]},
+Expenses:{active:'exp',title:'Expenses',eye:'Expenses',h1:'Every receipt, on the right truck',btn2:['Export for QuickBooks'],btn:'Add expense',
+ kpis:[{l:'Spent in December',v:'$48,210',d:'On pace with November'},{l:'Fuel',v:'$31,470',d:'$0.71 a mile'},{l:'Repairs',v:'$9,860',d:'Unit 104 is $4,800 of it',dc:'#B54708'},{l:'Missing receipts',v:'2',d:'Drivers got a reminder'}],
+ tt:'This week',ts:'Driver snaps the receipt, it files itself',
+ cols:[{n:'Date',w:'64px',m:1},{n:'What'},{n:'Truck',w:'56px',b:1},{n:'Paid with',w:'96px',m:1},{n:'Amount',w:'84px',b:1},{n:'Status',w:'110px',r:1}],
+ rows:[['Dec 21','Fuel, Pilot Lost Hills','109','Fuel card','$612',P('Matched','g')],['Dec 21','Brakes estimate, Valley Truck Repair','104','Check','$1,860',P('Needs your OK','a')],['Dec 20','Lumper, Safeway DC Portland','107','Comdata','$180',P('Billed back','b')],['Dec 20','Tolls, Golden Gate','102','Card','$38',P('Matched','g')],['Dec 19','Reefer fuel','108','Fuel card','$214',P('Matched','g')],['Dec 19','Truck wash','113','Card','$95',P('No receipt','r')]],
+ st:'Where the money goes',side:[{t:'Fuel 65%',s:'Biggest lever. Fuel tax is added up by state as you go.'},{t:'Repairs 20%',s:'Most of it is one truck. Maintenance shows why.'},{t:'Everything else 15%',s:'Tolls, lumpers, washes, permits.'}]},
+Incidents:{active:'inc',title:'Incidents and claims',eye:'Incidents and claims',h1:'Ready before the insurance company calls',btn2:['Accident kit for drivers'],btn:'Report incident',
+ call:{c:'r',t:'Pacific Cold Chain filed a $6,400 claim on load JM-2287',s:'They say the produce arrived warm. The reefer log shows 34 to 36°F the whole run. Your answer, with the temperature record attached, is ready.',cta:'Send answer'},
+ kpis:[{l:'Open claims',v:'1',d:'$6,400 at risk',dc:'#B42318'},{l:'Crashes on federal record',v:'1',d:'Last 24 months'},{l:'Days since last incident',v:'47',d:'Minor, dock damage'},{l:'Paid on claims this year',v:'$0',d:'Keeps your premium down'}],
+ tt:'History',ts:'Photos, police report and BOL on each one',
+ cols:[{n:'Date',w:'64px',m:1},{n:'What happened'},{n:'Unit',w:'56px',b:1},{n:'Recordable',w:'96px'},{n:'Status',w:'110px',r:1}],
+ rows:[['Dec 18','Cargo claim, warm produce, Portland','107','No',P('Answering','r')],['Nov 4','Backed into dock post, Selma','105','No',P('Closed, $0','g')],['Jun 21','Crash, tow away, I-5 Kettleman','110','Yes',P('Closed','n')]],
+ st:'When something happens',side:[{t:'Driver taps one button',s:'Location, photos and the other party go straight to the office.'},{t:'Insurance notified',s:'Benchmark Insurance gets the report the same day.'},{t:'Proof on hand',s:'Reefer log, ELD, BOL and POD pulled for every claim.'}]},
+Locations:{active:'loc',title:'Locations',eye:'Locations',h1:'Every dock, gate and wait time, for every driver',btn2:['Map view'],btn:'Add location',
+ kpis:[{l:'Saved locations',v:'64',d:'Shippers, receivers, yards'},{l:'Average wait',v:'1 h 52 m',d:'From driver check ins'},{l:'Slowest dock',v:'4 h 10 m',d:'Safeway DC Portland',dc:'#B54708'},{l:'Detention billed there',v:'$1,040',d:'This quarter'}],
+ tt:'Where your trucks go most',ts:'Notes show up on the driver app',
+ cols:[{n:'Location'},{n:'City',w:'120px',m:1},{n:'Avg wait',w:'84px',b:1},{n:'Driver notes'},{n:'',w:'90px',r:1}],
+ rows:[['Sun Valley Packing','Kingsburg, CA','0 h 45 m','Gate 2, pre-cool to 34°F before check in',P('Fast','g')],['Golden State Farms','Reedley, CA','1 h 10 m','Appointment only after 2 PM',P('Good','g')],['Valley Grape Co','Fresno, CA','1 h 30 m','Back in from Cedar side',P('Good','g')],['Safeway DC','Portland, OR','4 h 10 m','Lumper required, bring the PO',P('Bill detention','r')],['JMF yard','Kingsburg, CA','','Fuel island, shop bay 2',P('Home','b')],['JMF yard','Blaine, WA','','Overnight parking, 3 spots',P('Home','b')]],
+ st:'Why it matters',side:[{t:'New drivers never get lost',s:'Gate, dock and check in notes travel with the load.'},{t:'Wait time is money',s:'Every slow dock becomes a detention line on the invoice.'}]},
+Team:{active:'team',title:'Team and access',eye:'Team and company',h1:'Everyone gets their own login, and sees only their part',btn2:['Company profile'],btn:'Invite someone',
+ kpis:[{l:'People',v:'22',d:'Office 4, drivers 18'},{l:'MC and DOT',v:'Active',d:'Authority since 2019'},{l:'Liability',v:'$750k',d:'Benchmark Insurance'},{l:'Cargo insurance',v:'Missing',d:'Not on your federal record',dc:'#B42318'}],
+ tt:'Who sees what',ts:'Change anyone in one click',
+ cols:[{n:'Person'},{n:'Seat',w:'130px',b:1},{n:'Sees'},{n:'',w:'90px',r:1}],
+ rows:[['You','Owner','Everything',P('Admin','b')],['Dispatcher','Dispatch','Loads, trucks, lanes, locations',P('Active','g')],['Shop lead','Shop and safety','Repairs, inspections, incidents',P('Active','g')],['Office','Office and billing','Invoices, pay, expenses, files',P('Active','g')],['18 drivers','Driver app','Their run, their pay, on the phone',P('Active','g')]],
+ st:'Company profile',side:[{t:'JM Freightways Inc',s:'Kingsburg, CA and Blaine, WA'},{t:'Invoice prefix JMF-',s:'Billing email and payment terms set once.'},{t:'Documents',s:'COI, W-9 and authority, ready to send to any broker.'}]}
+};
+const TPL=n=>{const g=GEN[n];return `<div style="min-height:900px;display:flex;flex-wrap:wrap;background:#F4F5F7;font-family:Inter,system-ui,sans-serif;color:#0E1726">
+<div class="sbwrap" style="flex:1 1 232px;max-width:240px;display:flex"><dc-import name="Sidebar" active="${g.active}"></dc-import></div>
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px"><div><div class="mut">{{eye}}</div><h1 style="margin:4px 0 0;font-size:30px;font-weight:700;letter-spacing:-0.02em">{{h1}}</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{btn2}}" as="b"><a href="#" class="btn2">{{b}}</a></sc-for><a href="#" class="btn">{{btn}}</a></div></div>
+<sc-if value="{{call}}"><div class="card callout {{call.c}}x" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:240px"><div style="font-weight:600;font-size:15px">{{call.t}}</div><div class="mut" style="margin-top:3px">{{call.s}}</div></div><a href="#" class="btn">{{call.cta}}</a></div></sc-if>
+<div class="kpis"><sc-for list="{{kpis}}" as="k"><div class="card"><div class="kl">{{k.l}}</div><div class="kv" style="color:{{k.dc}}">{{k.v}}</div><div class="mut" style="margin-top:4px">{{k.d}}</div></div></sc-for></div>
+<div class="wrap"><section class="card" style="flex:2 1 560px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><h2 class="h2">{{tt}}</h2><span class="mut">{{ts}}</span></div>
+<div class="th" style="padding-top:6px"><sc-for list="{{thc}}" as="h"><span style="{{h.st}}">{{h.v}}</span></sc-for></div>
+<sc-for list="{{trows}}" as="r"><div class="row"><sc-for list="{{r.cells}}" as="x"><span class="{{x.cls}}" style="{{x.st}}">{{x.v}}</span></sc-for></div></sc-for></section>
+<section class="card" style="flex:1 1 300px"><h2 class="h2">{{st}}</h2><sc-for list="{{side}}" as="s"><div class="row" style="display:block"><div style="font-weight:600">{{s.t}}</div><div class="mut" style="margin-top:3px">{{s.s}}</div></div></sc-for></section></div>
+</main></div>`;};
+Object.keys(GEN).forEach(n=>{const g=GEN[n]; const t=document.createElement('template'); t.id='t-'+n; t.innerHTML=TPL(n); document.body.appendChild(t);
+ g.kpis.forEach(k=>{if(!k.dc)k.dc='#0E1726';}); g.thc=th(g.cols); g.trows=cellify(g.cols,g.rows); g.call=g.call||null; g.btn2=g.btn2||[];
+ VALS[n]=function(){return g;}; TITLES[n]=g.title; ACTIVE[n]=g.active;});
+Object.assign(NAVIC,{Invoices:'invoice',Brokers:'users',OwnerOps:'key',Expenses:'receipt',Incidents:'alert',Locations:'pin2',Team:'lock'});
+Object.assign(IC,{invoice:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M22 21c0-3-1.7-5-4.5-5.7"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',receipt:'<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',pin2:'<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>'});
+Object.assign(ROLES.office,{allow:ROLES.office.allow.concat(['Invoices','Brokers','OwnerOps','Expenses'])});
+Object.assign(ROLES.dispatch,{allow:ROLES.dispatch.allow.concat(['Locations','Brokers'])});
+Object.assign(ROLES.shop,{allow:ROLES.shop.allow.concat(['Incidents','Expenses'])});
+})();
+
 document.addEventListener('keydown',e=>{ if(e.key==='Escape')document.querySelectorAll('.ovl').forEach(o=>o.remove()); });
 let tt; function toast(html){ const t=document.getElementById('toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
 function overlay(html,center){ const o=document.createElement('div'); o.className='ovl'+(center?' center':''); o.innerHTML='<div class="sheet">'+html+'</div>'; o.onclick=e=>{ if(e.target===o||e.target.closest('[data-close]'))o.remove(); }; document.body.appendChild(o); return o; }
