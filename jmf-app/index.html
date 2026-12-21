@@ -237,7 +237,7 @@ kbd{font:500 11px "Geist Mono",monospace;color:var(--ink3);background:#F3F3F1;bo
 @media (min-width:1240px){.board{grid-template-columns:repeat(5,minmax(0,1fr))}.board>div{padding:8px!important}.board .card{padding:12px!important}}
 .sb-role a{white-space:nowrap}
 .fm{position:relative;height:640px;background:#F4F1EB;overflow:hidden;border-radius:14px}
-.fm .fmc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.fm.on .fmc{opacity:1}
+.fm .fmc{position:absolute;inset:0;z-index:0;isolation:isolate;width:100%;height:100%;opacity:0;transition:opacity .5s}.fm.on .fmc{opacity:1}
 .card.mapcard{padding:0!important}
 .fmload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:13px}.fm.on .fmload{display:none}
 .fmtop{position:absolute;left:14px;top:14px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
@@ -1169,7 +1169,7 @@ function fleetMap(app){
  const first=window.fleetPick||'107', asked=!!window.fleetPick; window.fleetPick=null; pick(first,0);
  const fail=()=>{ if(ready)return; clearTimeout(tm); fm.remove(); sec.classList.remove('mapcard'); svgEl.style.display='block'; leg.style.display='flex'; }; const tm=setTimeout(fail,12000);
  loadGL().then(()=>{ if(!fm.isConnected)return clearTimeout(tm);
-  const home=()=>map.fitBounds([[-122.2,31.5],[-105.8,41]],{padding:{top:56,left:30,right:36,bottom:innerWidth>860?70:150},duration:0});
+  const home=()=>map.fitBounds([[-122.2,31.5],[-105.8,41]],{padding:{top:56,left:30,right:36,bottom:innerWidth>860?195:190},duration:0});
   map=new maplibregl.Map({container:fm.querySelector('.fmc'),style:'/map-style.json',center:[-115,36],zoom:4.6,minZoom:3.5,maxZoom:14,attributionControl:{compact:true},cooperativeGestures:innerWidth<=860,dragRotate:false,pitchWithRotate:false});
   map.scrollZoom.disable(); map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right'); home();
   map.on('load',()=>{ ready=true; clearTimeout(tm); const E={type:'geojson',data:{type:'FeatureCollection',features:[]}}; const lay=map.getStyle().layers.find(l=>l.type==='symbol'), bf=lay&&lay.id;
